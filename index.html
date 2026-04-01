@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reimagining the Uniontown YMCA | Capital Campaign</title>
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Playfair+Display+SC:400,700,900" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Open Sans', Arial, sans-serif;
+  color: #666;
+  line-height: 1.7;
+  font-size: 16px;
+  background: #fff;
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: #2ea3f2; text-decoration: none; transition: all 0.4s ease-in-out; }
+a:hover { color: #2082c6; }
+
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3, h4 { font-family: 'Montserrat', 'Open Sans', Arial, sans-serif; font-weight: 700; line-height: 1.2; color: #333; }
+h1 { font-size: clamp(2rem, 5vw, 30px); font-weight: 500; }
+h2 { font-size: clamp(1.6rem, 4vw, 26px); font-weight: 500; margin-bottom: 0.6em; }
+h3 { font-size: clamp(1.2rem, 3vw, 22px); font-weight: 500; margin-bottom: 0.5em; }
+p { margin-bottom: 1em; color: #666; }
+
+/* ===== BRAND COLORS (Uniontown YMCA Website Palette) ===== */
+:root {
+  --ymca-blue: #2ea3f2;
+  --ymca-blue-dark: #2082c6;
+  --ymca-cyan: #00aeef;
+  --ymca-magenta: #a3238e;
+  --ymca-dark: #222222;
+  --ymca-steel: #3a7bd5;
+  --warm-gray: #f5f5f5;
+  --border-gray: #e2e2e2;
+  --accent-gold: #d4a843;
+  --text-primary: #333;
+  --text-secondary: #666;
+  --footer-dark: #222222;
+  --footer-bottom: #1f1f1f;
+  --white: #ffffff;
+}
+
+/* ===== LAYOUT ===== */
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+section { padding: 80px 0; }
+.text-center { text-align: center; }
+
+/* ===== NAVIGATION ===== */
+.campaign-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+.campaign-nav .container {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 0; padding-bottom: 0; height: 70px;
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; }
+.nav-logo svg { height: 42px; width: auto; }
+.nav-logo span { font-family: 'Open Sans', sans-serif; font-weight: 700; font-size: 14px; color: #333; line-height: 1.2; }
+.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links a { font-size: 14px; font-weight: 600; color: #666; letter-spacing: 0.02em; }
+.nav-links a:hover { color: #2ea3f2; }
+.nav-cta {
+  background: transparent; color: #2ea3f2 !important; padding: 0.3em 1em;
+  border-radius: 3px; font-weight: 500; font-size: 20px; letter-spacing: 0.03em;
+  border: 2px solid #2ea3f2; transition: all 0.4s ease-in-out;
+}
+.nav-cta:hover { background: rgba(0,0,0,0.05); color: #2ea3f2 !important; }
+.mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+.mobile-toggle span { display: block; width: 24px; height: 2px; background: #333; margin: 5px 0; transition: all 0.3s; }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative; min-height: 92vh;
+  background: linear-gradient(160deg, #1a2a4a 0%, #2ea3f2 60%, #00aeef 100%);
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 70px; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+}
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 40px 24px; max-width: 800px; }
+.hero-tagline {
+  font-family: 'Open Sans', sans-serif; font-size: 14px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.8);
+  margin-bottom: 20px;
+}
+.hero h1 { color: #fff; font-size: clamp(2.4rem, 6vw, 4rem); margin-bottom: 16px; }
+.hero-subtitle {
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: rgba(255,255,255,0.9);
+  font-weight: 300; line-height: 1.6; margin-bottom: 36px; max-width: 600px; margin-left: auto; margin-right: auto;
+}
+.hero-cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 0.3em 1em; border-radius: 3px; font-weight: 500; font-size: 20px;
+  line-height: 1.7em; letter-spacing: 0.02em; transition: all 0.4s ease-in-out;
+  cursor: pointer; border: 2px solid transparent;
+}
+.btn-primary { background: #2ea3f2; color: #fff; border-color: #2ea3f2; }
+.btn-primary:hover { background: rgba(46,163,242,0.85); color: #fff; letter-spacing: 0.05em; }
+.btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,0.6); }
+.btn-outline:hover { background: rgba(255,255,255,0.1); border-color: #fff; letter-spacing: 0.05em; }
+.btn-blue { background: #2ea3f2; color: #fff; border-color: #2ea3f2; }
+.btn-blue:hover { background: rgba(46,163,242,0.85); border-color: rgba(46,163,242,0.85); letter-spacing: 0.05em; }
+.scroll-indicator {
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+  animation: bounce 2s infinite; z-index: 2;
+}
+@keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-10px); } }
+
+/* ===== IMPACT STRIP ===== */
+.impact-strip {
+  background: #222222; padding: 32px 0;
+}
+.impact-strip .container {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center;
+}
+.impact-stat { padding: 12px; }
+.impact-stat .number { font-family: 'Montserrat', 'Open Sans', sans-serif; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: #2ea3f2; }
+.impact-stat .label { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+
+/* ===== SECTION HEADERS ===== */
+.section-header { max-width: 700px; margin: 0 auto 50px; text-align: center; }
+.section-header .overline {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  color: #2ea3f2; margin-bottom: 12px; display: block;
+}
+.section-header p { font-size: 17px; color: #666; line-height: 1.7; }
+
+/* ===== CEO LETTER ===== */
+.ceo-section { background: var(--warm-gray); }
+.ceo-card {
+  display: grid; grid-template-columns: 1fr 2.2fr; gap: 48px; align-items: start;
+  background: #fff; border-radius: 8px; padding: 48px; box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+}
+.ceo-photo { text-align: center; }
+.ceo-photo .photo-frame {
+  width: 200px; height: 200px; border-radius: 50%; overflow: hidden;
+  margin: 0 auto 16px; border: 4px solid #2ea3f2;
+  background: linear-gradient(135deg, #2ea3f2, #00aeef);
+  display: flex; align-items: center; justify-content: center;
+}
+.ceo-photo .photo-frame .initials { font-family: 'Playfair Display SC', serif; font-size: 3rem; color: #fff; font-weight: 700; }
+.ceo-photo .name { font-weight: 700; font-size: 18px; color: #333; }
+.ceo-photo .title { font-size: 14px; color: #666; }
+.ceo-letter { font-size: 16px; line-height: 1.8; }
+.ceo-letter .opening-quote {
+  font-family: 'Open Sans', Arial, sans-serif; font-size: 20px; color: #333;
+  border-left: 4px solid #2ea3f2; padding-left: 20px; margin-bottom: 20px;
+  font-style: italic; line-height: 1.6;
+}
+.ceo-letter .signature { font-weight: 700; color: #333; margin-top: 24px; font-size: 17px; }
+
+/* ===== MISSION ===== */
+.mission-section { background: #fff; }
+.mission-block {
+  background: linear-gradient(135deg, #1a2a4a, #2ea3f2);
+  border-radius: 12px; padding: 56px 48px; text-align: center; color: #fff;
+  position: relative; overflow: hidden;
+}
+.mission-block::before {
+  content: ''; position: absolute; top: -60px; right: -60px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.mission-block h2 { color: #fff; margin-bottom: 20px; }
+.mission-statement {
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem); font-weight: 300; line-height: 1.8;
+  max-width: 700px; margin: 0 auto; color: rgba(255,255,255,0.92);
+}
+.mission-statement strong { color: #fff; font-weight: 700; }
+
+/* ===== VISION ===== */
+.vision-section { background: var(--warm-gray); }
+.vision-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px;
+}
+.vision-stat-card {
+  background: #fff; border-radius: 8px; padding: 28px 24px; text-align: center;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.05); transition: transform 0.3s ease;
+}
+.vision-stat-card:hover { transform: translateY(-4px); }
+.vision-stat-card .big-num { font-family: 'Montserrat', 'Open Sans', sans-serif; font-size: 2rem; font-weight: 800; color: #2ea3f2; }
+.vision-stat-card .stat-label { font-size: 13px; font-weight: 600; color: #666; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ===== NEED / WHY NOW ===== */
+.need-section { background: #fff; }
+.need-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px;
+}
+.need-card {
+  background: #f5f5f5; border-radius: 8px; padding: 32px;
+  border-left: 4px solid #2ea3f2; transition: all 0.4s ease-in-out;
+}
+.need-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); transform: translateY(-2px); }
+.need-card h3 { font-family: 'Montserrat', 'Open Sans', sans-serif; font-size: 18px; font-weight: 700; color: #333; margin-bottom: 12px; }
+.need-card p { font-size: 15px; margin-bottom: 0; }
+.need-card .highlight { color: #2ea3f2; font-weight: 700; }
+.urgency-callout {
+  background: linear-gradient(135deg, #b71c1c, #d32f2f);
+  color: #fff; border-radius: 8px; padding: 28px 36px;
+  text-align: center; margin-top: 40px; font-size: 20px; font-weight: 700;
+}
+
+/* ===== SPACES ===== */
+.spaces-section { background: var(--warm-gray); }
+.spaces-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 40px; }
+.space-card {
+  background: #fff; border-radius: 8px; overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06); transition: all 0.3s ease;
+}
+.space-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+.space-card-icon {
+  height: 8px; background: linear-gradient(90deg, #2ea3f2, #00aeef);
+}
+.space-card-body { padding: 28px; }
+.space-card h3 { font-family: 'Montserrat', 'Open Sans', sans-serif; font-size: 19px; font-weight: 700; color: #333; margin-bottom: 10px; }
+.space-card .space-tag {
+  display: inline-block; background: rgba(46,163,242,0.1); color: #2ea3f2;
+  font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 3px;
+  margin-bottom: 12px; letter-spacing: 0.04em;
+}
+.space-card p { font-size: 15px; line-height: 1.7; margin-bottom: 0; }
+
+/* ===== PROGRAMS ===== */
+.programs-section { background: #fff; }
+.programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
+.program-card { text-align: center; padding: 36px 24px; border-radius: 8px; background: var(--warm-gray); transition: all 0.3s ease; }
+.program-card:hover { transform: translateY(-4px); box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+.program-icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, #2ea3f2, #00aeef);
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+}
+.program-icon svg { width: 28px; height: 28px; fill: #fff; }
+.program-card h3 { font-family: 'Montserrat', 'Open Sans', sans-serif; font-size: 17px; font-weight: 700; color: #333; }
+.program-card p { font-size: 14px; color: #666; }
+
+/* ===== COMMUNITY IMPACT ===== */
+.impact-section {
+  background: linear-gradient(160deg, #1a2a4a 0%, #2ea3f2 100%);
+  color: #fff;
+}
+.impact-section h2 { color: #fff; }
+.impact-section .section-header p { color: rgba(255,255,255,0.8); }
+.impact-section .overline { color: #00aeef; }
+.impact-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 40px; }
+.impact-card {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px; padding: 32px; transition: all 0.3s ease;
+}
+.impact-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+.impact-card h3 { font-family: 'Montserrat', 'Open Sans', sans-serif; font-size: 19px; font-weight: 700; color: #00aeef; margin-bottom: 12px; }
+.impact-card p { color: rgba(255,255,255,0.85); font-size: 15px; }
+.impact-card .stat-highlight { font-size: 22px; font-weight: 800; color: #fff; }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-section { background: var(--warm-gray); }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
+.testimonial-card {
+  background: #fff; border-radius: 8px; padding: 32px; position: relative;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+}
+.testimonial-card::before {
+  content: '\201C'; position: absolute; top: 16px; left: 24px;
+  font-size: 60px; font-family: 'Playfair Display SC', serif;
+  color: #2ea3f2; opacity: 0.3; line-height: 1;
+}
+.testimonial-card blockquote {
+  font-size: 15px; line-height: 1.7; font-style: italic;
+  color: #666; margin-bottom: 20px; position: relative; z-index: 1;
+  padding-top: 20px;
+}
+.testimonial-card .author { font-weight: 700; font-size: 15px; color: #333; }
+.testimonial-card .role { font-size: 13px; color: #666; }
+
+/* ===== TIMELINE ===== */
+.timeline-section { background: #fff; }
+.timeline { max-width: 700px; margin: 40px auto 0; position: relative; padding-left: 40px; }
+.timeline::before { content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #00aeef, #2ea3f2, #a3238e); border-radius: 2px; }
+.timeline-item { position: relative; margin-bottom: 36px; }
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-dot {
+  position: absolute; left: -33px; top: 6px; width: 16px; height: 16px;
+  border-radius: 50%; background: #2ea3f2; border: 3px solid #fff;
+  box-shadow: 0 0 0 3px #2ea3f2;
+}
+.timeline-item.completed .timeline-dot { background: #2e7d32; box-shadow: 0 0 0 3px #2e7d32; }
+.timeline-item.active .timeline-dot { background: #00aeef; box-shadow: 0 0 0 3px #00aeef; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 3px #00aeef; } 50% { box-shadow: 0 0 0 6px rgba(0,174,239,0.3); } }
+.timeline-date { font-size: 13px; font-weight: 700; color: #2ea3f2; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.timeline-title { font-size: 18px; font-weight: 700; color: #333; margin-bottom: 6px; }
+.timeline-desc { font-size: 14px; color: #666; line-height: 1.6; }
+
+/* ===== PROJECT BUDGET ===== */
+.budget-section { background: var(--warm-gray); }
+.budget-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
+.budget-card {
+  background: #fff; border-radius: 8px; padding: 32px; border-top: 4px solid #2ea3f2;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.05); transition: all 0.3s ease;
+}
+.budget-card:hover { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(0,0,0,0.1); }
+.budget-card.featured { border-top-color: #00aeef; background: linear-gradient(180deg, rgba(46,163,242,0.04), #fff); }
+.budget-card .phase-label { font-size: 12px; font-weight: 700; color: #2ea3f2; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+.budget-card h3 { font-family: 'Montserrat', 'Open Sans', sans-serif; font-size: 20px; font-weight: 700; color: #333; margin-bottom: 4px; }
+.budget-card .amount { font-family: 'Montserrat', 'Open Sans', sans-serif; font-size: 28px; font-weight: 800; color: #2ea3f2; margin-bottom: 12px; }
+.budget-card p { font-size: 14px; line-height: 1.7; margin-bottom: 0; }
+.total-bar {
+  background: #222222; color: #fff; border-radius: 8px;
+  padding: 28px 36px; margin-top: 28px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.total-bar .total-label { font-size: 18px; font-weight: 700; }
+.total-bar .total-amount { font-family: 'Montserrat', 'Open Sans', sans-serif; font-size: 32px; font-weight: 800; color: #2ea3f2; }
+
+/* ===== IMAGINE ===== */
+.imagine-section { background: #fff; }
+.imagine-list { max-width: 700px; margin: 30px auto 0; }
+.imagine-item {
+  display: flex; align-items: flex-start; gap: 16px; padding: 16px 0;
+  border-bottom: 1px solid #eee;
+}
+.imagine-item:last-child { border-bottom: none; }
+.imagine-bullet {
+  flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, #2ea3f2, #00aeef);
+  display: flex; align-items: center; justify-content: center; margin-top: 2px;
+}
+.imagine-bullet svg { width: 16px; height: 16px; fill: #fff; }
+.imagine-item p { font-size: 16px; color: #666; margin-bottom: 0; line-height: 1.6; }
+.imagine-item strong { color: #333; }
+
+/* ===== CTA ===== */
+.cta-section {
+  background: linear-gradient(160deg, #1a2a4a 0%, #2ea3f2 60%, #00aeef 100%);
+  text-align: center; padding: 100px 0;
+  position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2l2 3.5-2 3z'/%3E%3C/g%3E%3C/svg%3E") repeat;
+}
+.cta-section .container { position: relative; z-index: 2; }
+.cta-section h2 { color: #fff; font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 16px; }
+.cta-section p { color: rgba(255,255,255,0.9); font-size: 18px; max-width: 600px; margin: 0 auto 32px; }
+.cta-section .btn-primary { font-size: 17px; padding: 16px 40px; }
+
+/* ===== FOOTER ===== */
+.campaign-footer {
+  background: #222222; color: rgba(255,255,255,0.7); padding: 48px 0 28px;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+.footer-brand h3 { font-family: 'Open Sans', sans-serif; color: #fff; font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+.footer-brand p { font-size: 14px; line-height: 1.7; }
+.footer-col h4 { font-family: 'Montserrat', 'Open Sans', sans-serif; color: #2ea3f2; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 10px; }
+.footer-col a:hover { color: #fff; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; background: rgba(0,0,0,0.32); margin: 0 -24px; padding: 20px 24px 0; }
+
+/* ===== RESPONSIVE ===== */
+/* ===== HERO IMAGE ===== */
+.hero-bg-img {
+  position: absolute; inset: 0; z-index: 1;
+  background-size: cover; background-position: center;
+  opacity: 0.18;
+}
+
+/* ===== BEFORE/AFTER ===== */
+.before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.before-after-card { border-radius: 8px; overflow: hidden; position: relative; }
+.before-after-card img { width: 100%; height: 280px; object-fit: cover; }
+.before-after-card .ba-label {
+  position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,0.6);
+  color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px;
+  border-radius: 3px; text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+/* ===== SPACE CARD IMAGES ===== */
+.space-card-img { width: 100%; height: 220px; object-fit: cover; }
+
+/* ===== TESTIMONIAL IMAGES ===== */
+.testimonial-photo {
+  width: 80px; height: 80px; border-radius: 50%; object-fit: cover;
+  border: 3px solid #2ea3f2; margin-bottom: 16px;
+}
+
+/* ===== CEO PHOTO IMG ===== */
+.ceo-photo .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== IMPACT PHOTO GRID ===== */
+.impact-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; }
+.impact-photos img { width: 100%; height: 160px; object-fit: cover; border-radius: 6px; border: 2px solid rgba(255,255,255,0.15); }
+
+/* ===== VISION RENDERING ===== */
+.vision-rendering { margin-top: 40px; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.12); }
+.vision-rendering img { width: 100%; }
+
+/* ===== PROGRAM CARD IMG ===== */
+.program-card-img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px 8px 0 0; margin: -36px -24px 20px; width: calc(100% + 48px); }
+
+@media (max-width: 900px) {
+  .impact-strip .container { grid-template-columns: repeat(2, 1fr); }
+  .ceo-card { grid-template-columns: 1fr; }
+  .ceo-photo { display: flex; align-items: center; gap: 20px; }
+  .ceo-photo .photo-frame { width: 100px; height: 100px; margin: 0; flex-shrink: 0; }
+  .need-grid, .spaces-grid, .impact-cards, .budget-cards { grid-template-columns: 1fr; }
+  .programs-grid, .testimonials-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .vision-stats { grid-template-columns: repeat(2, 1fr); }
+  .before-after { grid-template-columns: 1fr; }
+  .impact-photos { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  section { padding: 56px 0; }
+  .nav-links { display: none; }
+  .mobile-toggle { display: block; }
+  .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: #fff; padding: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+  .hero { min-height: 80vh; }
+  .impact-strip .container { grid-template-columns: repeat(2, 1fr); }
+  .programs-grid, .testimonials-grid { grid-template-columns: 1fr; }
+  .vision-stats { grid-template-columns: 1fr 1fr; }
+  .total-bar { flex-direction: column; text-align: center; gap: 8px; }
+  .impact-photos { grid-template-columns: 1fr 1fr; }
+  .before-after { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="campaign-nav">
+  <div class="container">
+    <a href="https://www.uniontownymca.org/" class="nav-logo">
+      <svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="16" font-family="Arial" font-weight="700" font-size="12" fill="#00aeef">the</text>
+        <polygon points="18,8 38,30 18,52" fill="#00aeef"/>
+        <polygon points="42,8 62,30 42,52" fill="#00aeef"/>
+        <polygon points="50,0 70,0 60,16" fill="#a3238e"/>
+        <text x="66" y="45" font-family="Arial" font-weight="400" font-size="9" fill="#a3238e" letter-spacing="1">YMCA</text>
+      </svg>
+      <span>Uniontown Area<br>Capital Campaign</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#vision">Our Vision</a>
+      <a href="#spaces">New Spaces</a>
+      <a href="#impact">Impact</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#invest">How to Give</a>
+      <a href="#give" class="nav-cta">Support the Y</a>
+    </div>
+    <button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg-img" style="background-image: url('images/page06_img1_1229x820.png');"></div>
+  <div class="hero-content">
+    <div class="hero-tagline">Capital Project &bull; Fundraising &amp; Partnerships</div>
+    <h1>Our Community.<br>Our Y. Our Future.</h1>
+    <p class="hero-subtitle">Reimagining the Uniontown Area YMCA into a modern, inclusive community hub for Fayette County &mdash; today and for generations to come.</p>
+    <div class="hero-cta-group">
+      <a href="#give" class="btn btn-primary">Make a Gift</a>
+      <a href="#vision" class="btn btn-outline">Explore the Vision</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- ===== IMPACT STRIP ===== -->
+<div class="impact-strip">
+  <div class="container">
+    <div class="impact-stat">
+      <div class="number">~55,825</div>
+      <div class="label">Sq. Ft. Future Facility</div>
+    </div>
+    <div class="impact-stat">
+      <div class="number">~$10M</div>
+      <div class="label">Total Project Investment</div>
+    </div>
+    <div class="impact-stat">
+      <div class="number">40+</div>
+      <div class="label">Years Serving Fayette Co.</div>
+    </div>
+    <div class="impact-stat">
+      <div class="number">4</div>
+      <div class="label">Phased Build Steps</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CEO LETTER ===== -->
+<section class="ceo-section" id="ceo">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">A Note from Our CEO</span>
+      <h2>A Personal Invitation</h2>
+    </div>
+    <div class="ceo-card">
+      <div class="ceo-photo">
+        <div class="photo-frame"><img src="images/page03_img2_600x900.jpeg" alt="Casey Leone, President & CEO"></div>
+        <div>
+          <div class="name">Casey Leone</div>
+          <div class="title">President &amp; CEO, Uniontown Area YMCA</div>
+        </div>
+      </div>
+      <div class="ceo-letter">
+        <div class="opening-quote">&ldquo;I&rsquo;ve called Fayette County home for 32 years, and for the past 17, I&rsquo;ve had the privilege of working at the Uniontown Area YMCA. As clich&eacute; as it may sound, the Y truly is my home.&rdquo;</div>
+        <p>Through our swim lesson program, I&rsquo;ve taught thousands of children and adults a critical life skill. I&rsquo;ve mentored hundreds of campers through our summer day camp. And now, I get to share swim class with my one-year-old son, Camden, right here at the Y.</p>
+        <p>The Uniontown Area YMCA has given me more than I could have ever imagined. It&rsquo;s been a place of growth, purpose, and deep community connection. Now, we have the opportunity, and the responsibility, to build for the next generation.</p>
+        <p>By investing in a stronger facility and sustainable programs, we can meet Fayette County&rsquo;s evolving needs and ensure that every child, every family, and every neighbor has access to wellness, safety, and belonging.</p>
+        <p><strong>Your support makes that possible.</strong> Every gift to this campaign helps us open more doors, change more lives, and strengthen our community for years to come.</p>
+        <div class="signature">Casey Leone<br><span style="font-weight: 400; font-size: 14px; color: #666;">President &amp; CEO, Uniontown Area YMCA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MISSION ===== -->
+<section class="mission-section">
+  <div class="container">
+    <div style="border-radius: 12px; overflow: hidden; margin-bottom: 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.1);">
+      <img src="images/page04_img1_1076x717.png" alt="Intergenerational community space rendering" style="width:100%; display:block;">
+    </div>
+    <div class="mission-block">
+      <span class="overline" style="color: #2ea3f2; display: block; font-family: 'Open Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 16px;">Living Our Mission</span>
+      <h2>Strengthening Our Community</h2>
+      <p class="mission-statement">At the Uniontown Area YMCA, we strengthen our community by nurturing <strong>spirit, mind, and body for all</strong>. Guided by enduring Christian principles such as compassion, service, and respect, the Y has always been a place where people from all walks of life can grow, connect, and thrive. Our mission is lived out through programs that support <strong>youth development, healthy living, and social responsibility</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISION ===== -->
+<section class="vision-section" id="vision">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Our Vision</span>
+      <h2>A Bright, Welcoming Community Hub for All</h2>
+      <p>The Uniontown Area YMCA is more than a gym. It&rsquo;s Fayette County&rsquo;s trusted community hub. Our YMCA is a place where people of all ages, backgrounds, and abilities come to connect, grow, and thrive. But our 40-year-old facility no longer reflects the energy, potential, or needs of the families who rely on us.</p>
+    </div>
+    <p class="text-center" style="max-width:700px; margin:-20px auto 10px; font-size:16px; color:#555;">With community-informed design, phased construction, and flexible programming spaces, this transformation will better support health, youth development, family connection, and economic resilience.</p>
+
+    <!-- Before & After Renderings -->
+    <div class="before-after">
+      <div class="before-after-card">
+        <span class="ba-label">Current Facility</span>
+        <img src="images/page06_img2_747x482.jpeg" alt="Current YMCA aerial view">
+      </div>
+      <div class="before-after-card">
+        <span class="ba-label">Reimagined Campus</span>
+        <img src="images/page06_img1_1229x820.png" alt="Reimagined YMCA aerial rendering">
+      </div>
+    </div>
+
+    <div class="vision-rendering" style="margin-top: 28px;">
+      <img src="images/page06_img3_768x512.png" alt="New YMCA front entrance rendering">
+    </div>
+
+    <div class="vision-stats">
+      <div class="vision-stat-card">
+        <div class="big-num">45,800</div>
+        <div class="stat-label">Sq. Ft. Renovated</div>
+      </div>
+      <div class="vision-stat-card">
+        <div class="big-num">~10,000</div>
+        <div class="stat-label">Sq. Ft. New Construction</div>
+      </div>
+      <div class="vision-stat-card">
+        <div class="big-num">6,420</div>
+        <div class="stat-label">Sq. Ft. Pickleball Pavilion</div>
+      </div>
+      <div class="vision-stat-card">
+        <div class="big-num">1,325</div>
+        <div class="stat-label">Sq. Ft. Therapy Pool Wing</div>
+      </div>
+      <div class="vision-stat-card">
+        <div class="big-num">2,200</div>
+        <div class="stat-label">Sq. Ft. Entry Spine &amp; Commons</div>
+      </div>
+      <div class="vision-stat-card">
+        <div class="big-num">2,235</div>
+        <div class="stat-label">Sq. Ft. Climbing &amp; Multi-Purpose Loft</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY NOW ===== -->
+<section class="need-section" id="need">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">A Growing Need</span>
+      <h2>Why Now? Because the Needs Are Real.</h2>
+      <p>Our 40-year-old building no longer matches the energy, mission, or needs of the community it serves. Deferred maintenance has reached a tipping point.</p>
+    </div>
+    <div class="need-grid">
+      <div class="need-card">
+        <h3>Aging Facility</h3>
+        <p>Failing mechanical systems, dim corridors, and outdated infrastructure create a disconnect between our inspired vision and the physical space we offer. Our <span class="highlight">HVAC system is aging</span>, the roof and locker rooms show years of wear, and the current layout restricts growth.</p>
+      </div>
+      <div class="need-card">
+        <h3>Limited Program Space</h3>
+        <p>With <span class="highlight">only a single wellness studio</span> and outdated facilities, we are limited in how many classes we can offer, how comfortably members can transition between activities, and how easily people can connect and build community.</p>
+      </div>
+      <div class="need-card">
+        <h3>Missing Key Amenities</h3>
+        <p>We lack a <span class="highlight">therapy pool</span>, a designated teen space, and <span class="highlight">full ADA compliance</span>. These gaps undermine our mission of inclusion &mdash; preventing us from fully serving members with injuries, disabilities, or mobility challenges.</p>
+      </div>
+      <div class="need-card">
+        <h3>Outdoor Courts in Disrepair</h3>
+        <p>Fayette County has only <span class="highlight">2&ndash;3 public tennis courts</span>, and ours are among the most deteriorated. Rising demand for pickleball and outdoor recreation presents an opportunity for upgraded courts that enable tournaments, partnerships, and year-round engagement.</p>
+      </div>
+      <div class="need-card">
+        <h3>Lack of Curb Appeal</h3>
+        <p>Our facility lacks a true &ldquo;sense of arrival.&rdquo; A <span class="highlight">redesigned fa&ccedil;ade and entryway</span> would transform the Y into a beacon of wellness, belonging, and activity &mdash; welcoming local events, hosting pop-up classes, and integrating with farmers markets.</p>
+      </div>
+      <div class="need-card">
+        <h3>Gaps in Gathering Space</h3>
+        <p>There is no space for intergenerational connection, quiet reflection, or community events. Our current layout lacks the <span class="highlight">flexible rooms and commons areas</span> that families and members are asking for.</p>
+      </div>
+    </div>
+    <!-- Current facility photos -->
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px;">
+      <div style="border-radius: 8px; overflow: hidden;"><img src="images/page11_img1_1613x1210.jpeg" alt="Current exterior - cracked parking lot" style="width:100%; height:200px; object-fit:cover;"></div>
+      <div style="border-radius: 8px; overflow: hidden;"><img src="images/page11_img2_1143x857.jpeg" alt="Current pool area" style="width:100%; height:200px; object-fit:cover;"></div>
+      <div style="border-radius: 8px; overflow: hidden;"><img src="images/page11_img4_1286x1714.jpeg" alt="Current front desk area" style="width:100%; height:200px; object-fit:cover;"></div>
+    </div>
+
+    <div class="urgency-callout">The need is clear. The time is now.</div>
+  </div>
+</section>
+
+<!-- ===== NEW SPACES ===== -->
+<section class="spaces-section" id="spaces">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">New Spaces</span>
+      <h2>Designed for Purpose and Impact</h2>
+      <p>Every new and renovated space in the reimagined YMCA has been designed with community input, operational efficiency, and long-term flexibility in mind.</p>
+    </div>
+    <div class="spaces-grid">
+      <div class="space-card">
+        <img class="space-card-img" src="images/page07_img5_541x541.png" alt="Two-story entry spine rendering">
+        <div class="space-card-body">
+          <span class="space-tag">Phase 1</span>
+          <h3>Two-Story Entry Spine</h3>
+          <p>A central &ldquo;main street&rdquo; corridor filled with natural light, community seating, and clear sightlines into the gym and studios. This welcoming hub features cozy corners for conversation, remote work, or a post-class coffee break. Designed to stand alone as Phase 1, it signals a bold new beginning.</p>
+        </div>
+      </div>
+      <div class="space-card">
+        <img class="space-card-img" src="images/page13_img1_615x410.png" alt="Indoor pickleball courts rendering">
+        <div class="space-card-body">
+          <span class="space-tag">New Addition</span>
+          <h3>Indoor Pickleball Pavilion &amp; Auxiliary Gym</h3>
+          <p>A three-court pavilion meets the surging demand for pickleball while freeing up the main gym for basketball and open play. These spaces expand programming without sacrificing flexibility, inviting all ages to move, play, and connect.</p>
+        </div>
+      </div>
+      <div class="space-card">
+        <img class="space-card-img" src="images/page14_img3_922x615.png" alt="Therapy pool rendering">
+        <div class="space-card-body">
+          <span class="space-tag">East Wing</span>
+          <h3>Therapy &amp; Lap Pools</h3>
+          <p>A new natatorium on the east wing includes warm-water therapy and lap lanes, unlocking partnerships with local healthcare providers. These pools support rehabilitation, senior wellness, youth swim safety, and year-round exercise.</p>
+        </div>
+      </div>
+      <div class="space-card">
+        <img class="space-card-img" src="images/page07_img1_768x512.png" alt="Modern locker room rendering">
+        <div class="space-card-body">
+          <span class="space-tag">Upgraded</span>
+          <h3>Modern Locker Rooms</h3>
+          <p>Clean, dignified, and accessible locker rooms will feature family changing spaces, ADA-compliant amenities, and energy-efficient upgrades, supporting wellness, safety, and comfort for all.</p>
+        </div>
+      </div>
+      <div class="space-card">
+        <img class="space-card-img" src="images/page07_img3_768x512.png" alt="Kids Zone childcare rendering">
+        <div class="space-card-body">
+          <span class="space-tag">Relocated</span>
+          <h3>Modernized Childcare Wing &amp; Kids Zone</h3>
+          <p>Childcare will relocate to a new, secure space near the entry spine &mdash; providing safe, modern rooms for infants through school-age children. A Kids Zone allows children to play nearby while caregivers attend classes, and opens opportunities for a healthcare tenant in the former childcare wing.</p>
+        </div>
+      </div>
+      <div class="space-card">
+        <img class="space-card-img" src="images/page15_img3_615x922.png" alt="Teen zone and open fitness rendering">
+        <div class="space-card-body">
+          <span class="space-tag">Reimagined</span>
+          <h3>Open-Concept Fitness Area</h3>
+          <p>The heart of our wellness mission, this reimagined space will improve flow, accessibility, and natural light, with intuitive zones for cardio, strength, and group fitness.</p>
+        </div>
+      </div>
+      <div class="space-card">
+        <img class="space-card-img" src="images/page07_img4_768x512.png" alt="Community room birthday party rendering">
+        <div class="space-card-body">
+          <span class="space-tag">Multi-Use</span>
+          <h3>Flexible Studios &amp; Community Rooms</h3>
+          <p>Designed for multi-use impact &mdash; from group fitness and teen leadership labs to birthday parties, wellness workshops, and intergenerational programs. These rooms will be alive with activity every day.</p>
+        </div>
+      </div>
+      <div class="space-card">
+        <img class="space-card-img" src="images/page17_img1_585x390.png" alt="Modern facade rendering">
+        <div class="space-card-body">
+          <span class="space-tag">Outdoor</span>
+          <h3>Outdoor Courts &amp; Modern Fa&ccedil;ade</h3>
+          <p>Improved basketball and pickleball courts will support after-school play, weekend tournaments, and community-wide events. A modern fa&ccedil;ade with durable wood-look fiber cement and insulated panels will elevate curb appeal and reflect the pride of Uniontown.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPANDED PROGRAMS ===== -->
+<section class="programs-section" id="programs">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">New Programs</span>
+      <h2>Programs That Grow with Our Community</h2>
+      <p>Designed not just to improve facilities, but to expand access to life-changing programs that support families, youth, and older adults alike.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <h3>Youth &amp; Family Programming</h3>
+        <p>After-school care, summer camps, family swim nights, creative arts, and teen leadership labs offering safe, enriching experiences.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        </div>
+        <h3>Intergenerational Spaces</h3>
+        <p>Shared spaces fostering connection across generations &mdash; grandparents, parents, and children engaging in classes, recreation, and community life side by side.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+        </div>
+        <h3>Childcare &amp; Water Safety</h3>
+        <p>Expanded, modernized childcare for working families, plus year-round swim lessons reducing childhood drowning risk with lifesaving skills from infancy through adolescence.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon" style="background: linear-gradient(135deg, #a3238e, #d4549c);">
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <h3>Health &amp; Wellness Partnerships</h3>
+        <p>On-site health screenings, referrals, and educational programs through partnerships with local hospitals, schools, and service providers.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon" style="background: linear-gradient(135deg, #2e7d32, #4caf50);">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        </div>
+        <h3>Flexible Studios &amp; Civic Events</h3>
+        <p>Group fitness, wellness workshops, birthday parties, teen leadership, and a refreshed auditorium for youth performances, civic events, and educational sessions.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon" style="background: linear-gradient(135deg, #e65100, #ff9800);">
+          <svg viewBox="0 0 24 24"><path d="M15.5 1h-8C6.12 1 5 2.12 5 3.5v17C5 21.88 6.12 23 7.5 23h8c1.38 0 2.5-1.12 2.5-2.5v-17C18 2.12 16.88 1 15.5 1zm-4 21c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5-4H7V4h9v14z"/></svg>
+        </div>
+        <h3>Community Integration</h3>
+        <p>Farmers markets, pop-up wellness events, chronic disease prevention, and civic programming &mdash; turning the Y into a true community health and wellness hub.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMMUNITY IMPACT ===== -->
+<section class="impact-section" id="impact">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Community Impact</span>
+      <h2>Transformational Outcomes for Fayette County</h2>
+      <p>Fayette County faces urgent challenges &mdash; and the Uniontown Area YMCA is uniquely positioned to respond with impact-driven solutions.</p>
+    </div>
+    <div class="impact-cards">
+      <div class="impact-card">
+        <h3>Healthy Aging</h3>
+        <p>Nearly <span class="stat-highlight">1 in 4 residents is over age 65</span>. Without support, this population faces heightened risks of isolation, injury, and declining independence. Our planned warm-water therapy pool and low-impact fitness programs are preventive care that reduces fall-related ER visits and keeps older adults connected and mobile.</p>
+      </div>
+      <div class="impact-card">
+        <h3>Economic Equity &amp; Family Support</h3>
+        <p>With a median household income <span class="stat-highlight">23% below the state average</span> and 17.4% of residents living in poverty, many families cannot afford private gyms, sports leagues, or full-time childcare. Sliding-scale memberships make wellness accessible for all. Tax-credit-backed youth programs and year-round childcare support working parents.</p>
+      </div>
+      <div class="impact-card">
+        <h3>Youth Safety &amp; Development</h3>
+        <p><span class="stat-highlight">Drowning is a leading cause of death among young children</span>. Yet swimming lessons reduce the risk by 80%. The Y offers monthly swim programs for children ages 3 months to 12 years, ensuring life-saving skills are taught early and often. After-school and summer programs provide safe, enriching environments.</p>
+      </div>
+      <div class="impact-card">
+        <h3>Chronic Disease Prevention</h3>
+        <p>With an obesity rate <span class="stat-highlight">over 37%</span>, Fayette County faces rising rates of diabetes, heart disease, and mobility issues. The Y delivers evidence-based health programs including the CDC-approved Diabetes Prevention Program, proven to cut new-onset diabetes by up to 58%, and aquatic arthritis classes.</p>
+      </div>
+    </div>
+
+    <!-- Community photos -->
+    <div class="impact-photos">
+      <img src="images/page30_img1_461x461.jpeg" alt="Pickleball champions at the Y">
+      <img src="images/page30_img5_540x540.jpeg" alt="Senior fitness joy">
+      <img src="images/page31_img1_470x394.jpeg" alt="Youth swimming classes">
+      <img src="images/page31_img5_820x615.jpeg" alt="Pickleball players in current gym">
+    </div>
+  </div>
+</section>
+
+<!-- ===== IMAGINE SECTION ===== -->
+<section class="imagine-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">More Than a Building</span>
+      <h2>A Promise to Our Community</h2>
+      <p>This is our vision for the Uniontown Area YMCA. A place to belong, to build health and hope, and to serve every neighbor with dignity.</p>
+    </div>
+    <!-- Rendering collage -->
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 32px;">
+      <div style="border-radius: 8px; overflow: hidden;"><img src="images/page07_img3_768x512.png" alt="Kids Zone" style="width:100%; height:180px; object-fit:cover;"></div>
+      <div style="border-radius: 8px; overflow: hidden;"><img src="images/page07_img2_768x512.png" alt="Therapy pool" style="width:100%; height:180px; object-fit:cover;"></div>
+      <div style="border-radius: 8px; overflow: hidden;"><img src="images/page22_img3_498x321.jpeg" alt="Aerial campus view" style="width:100%; height:180px; object-fit:cover;"></div>
+    </div>
+    <div class="imagine-list">
+      <div class="imagine-item">
+        <div class="imagine-bullet"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <p>A parent drops their toddler at the <strong>Kids Zone</strong>, then joins a <strong>spin class</strong> upstairs.</p>
+      </div>
+      <div class="imagine-item">
+        <div class="imagine-bullet"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <p>A grandparent and grandchild learn to swim together in a <strong>warm, accessible pool</strong>.</p>
+      </div>
+      <div class="imagine-item">
+        <div class="imagine-bullet"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <p>A local teen gains confidence through <strong>after-school mentoring</strong> and <strong>youth leadership labs</strong>.</p>
+      </div>
+      <div class="imagine-item">
+        <div class="imagine-bullet"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <p>A small business owner leads a <strong>pop-up wellness event</strong>, or a hospital partners on <strong>chronic disease prevention</strong>.</p>
+      </div>
+      <div class="imagine-item">
+        <div class="imagine-bullet"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <p>The entire community gathers for a <strong>farmers market</strong>, a <strong>civic event</strong>, or just a cup of coffee in the lobby.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials-section" id="voices">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Voices from the Community</span>
+      <h2>Why We Build</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <img class="testimonial-photo" src="images/page18_img2_908x1210.jpeg" alt="Megan Rebick and daughter Evie">
+        <blockquote>I&rsquo;m so grateful to our Uniontown YMCA. My daughter, Evie, started in their Parent and Child Class at 18 months and by 3 years old she could swim without any floatation device. At age 4, Evie joined swim team, and it has been the most positive experience. It&rsquo;s boosted her confidence and has given us a sense of community amongst the team.</blockquote>
+        <div class="author">Megan Rebick</div>
+        <div class="role">Swim Team Parent</div>
+      </div>
+      <div class="testimonial-card">
+        <img class="testimonial-photo" src="images/page23_img2_615x820.jpeg" alt="Sherry Maczko with child">
+        <blockquote>My name is Sherry Maczko, and this August I will be celebrating 10 years of working at the YMCA. Helping others has always been a passion of mine. One of the most rewarding parts of my work at the YMCA is watching the children grow and thrive. It&rsquo;s a privilege to contribute to a place that makes such a meaningful impact in our community.</blockquote>
+        <div class="author">Sherry Maczko</div>
+        <div class="role">Uniontown YMCA Childcare</div>
+      </div>
+      <div class="testimonial-card">
+        <img class="testimonial-photo" src="images/page28_img2_510x510.png" alt="Reid A. Smith">
+        <blockquote>When our children were little, I got reconnected with the YMCA. As I became a more active member, I started to recognize the Y&rsquo;s beneficial effects on individuals and the community. Supporting this cause comes with the need to raise not only awareness, but also the funding the facility and to continue our outreach to a community that has growing and changing needs.</blockquote>
+        <div class="author">Reid A. Smith</div>
+        <div class="role">Director &ndash; Uniontown Office, Bridgeway Capital &amp; Board Member</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT BUDGET ===== -->
+<section class="budget-section" id="invest">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Project Progression</span>
+      <h2>Built to Grow: Flexible, Fundable</h2>
+      <p>Our approach ensures that each step delivers tangible benefits to members, strengthens community impact, and builds momentum toward the full vision. Every part of the project can stand on its own &mdash; fundable and functional.</p>
+    </div>
+    <div class="budget-cards">
+      <div class="budget-card featured">
+        <div class="phase-label">Step 1</div>
+        <h3>Essential Upgrades</h3>
+        <div class="amount">$4.5&ndash;5M</div>
+        <p>Renovate 45,800 sq. ft., create a welcoming two-story entry spine and commons, relocate childcare for improved safety and program efficiency, modernize the wellness areas, and upgrade mechanical systems to improve comfort and reduce operating costs.</p>
+      </div>
+      <div class="budget-card">
+        <div class="phase-label">Step 2</div>
+        <h3>Signature Additions</h3>
+        <div class="amount">$2&ndash;2.5M</div>
+        <p>Add 6,420 sq. ft. Pickleball Pavilion (3 courts), a 1,325 sq. ft. Therapy Pool Wing, and a new facade and entryway to enhance curb appeal and create opportunities for outdoor events and farmers markets.</p>
+      </div>
+      <div class="budget-card">
+        <div class="phase-label">Step 3</div>
+        <h3>Aquatics Expansion</h3>
+        <div class="amount">$2.5&ndash;3M</div>
+        <p>Construct a new natatorium with lap lanes, family swim space, and expanded aquatic programming, enabling rehabilitation partnerships and year-round swim opportunities for all ages.</p>
+      </div>
+      <div class="budget-card">
+        <div class="phase-label">Step 4</div>
+        <h3>Endowment &amp; Innovation</h3>
+        <div class="amount">$0.5M</div>
+        <p>Seed a donor-advised fund to secure long-term stability and launch equity-focused pilot programs that respond to emerging community needs.</p>
+      </div>
+    </div>
+    <div class="total-bar">
+      <div class="total-label">Estimated Total Project Investment</div>
+      <div class="total-amount">~$10 Million</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section class="timeline-section" id="timeline">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Campaign Timeline</span>
+      <h2>Our Path Forward</h2>
+      <p>Our fundraising campaign is designed to move swiftly and strategically, with each phase timed to ensure progress without debt.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item completed">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">October 2024</div>
+        <div class="timeline-title">Kickoff: Roof Replacement</div>
+        <div class="timeline-desc">Installed in response to facility deterioration and safety needs. Complete!</div>
+      </div>
+      <div class="timeline-item active">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2025 &ndash; 2026</div>
+        <div class="timeline-title">Readiness Phase</div>
+        <div class="timeline-desc">Finalize renderings, naming menu, cultivate lead donors, submit ARC, LSA, USDA pre-apps.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2026 &ndash; 2027</div>
+        <div class="timeline-title">Early Investors</div>
+        <div class="timeline-desc">Secure 60% of funding goal, activate major donor pledges, launch matching challenge.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Early 2028</div>
+        <div class="timeline-title">Public Campaign</div>
+        <div class="timeline-desc">Community-wide appeal, celebration events, local press engagement.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Mid&ndash;Late 2028</div>
+        <div class="timeline-title">Construction Begins</div>
+        <div class="timeline-desc">Phased build begins with core spine and wellness spaces.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Late 2028 (Target)</div>
+        <div class="timeline-title">Ribbon-Cutting</div>
+        <div class="timeline-desc">Grand opening celebrations and first programs launched in new spaces.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section" id="give">
+  <div class="container">
+    <h2>Your Support Makes This Possible</h2>
+    <p>Every gift to this campaign helps us open more doors, change more lives, and strengthen our community for years to come.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="https://www.uniontownymca.org/" class="btn btn-primary" style="font-size: 17px; padding: 16px 40px;">Make a Gift Today</a>
+      <a href="mailto:info@uniontownymca.org" class="btn btn-outline" style="font-size: 15px; padding: 14px 28px;">Contact Us to Discuss</a>
+    </div>
+    <p style="margin-top:28px; font-size:14px; color:rgba(255,255,255,0.7);">
+      Uniontown Area YMCA &bull; 207 South Beeson Avenue, Uniontown, PA 15401 &bull; (724) 438-8238
+    </p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="campaign-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Uniontown Area YMCA</h3>
+        <p>Strengthening our community by nurturing spirit, mind, and body for all. The Y is a place to belong, to build health and hope, and to serve every neighbor with dignity.</p>
+        <p style="margin-top:12px;">207 South Beeson Avenue<br>Uniontown, PA 15401<br>(724) 438-8238</p>
+      </div>
+      <div class="footer-col">
+        <h4>Campaign</h4>
+        <a href="#vision">Our Vision</a>
+        <a href="#spaces">New Spaces</a>
+        <a href="#programs">Programs</a>
+        <a href="#impact">Community Impact</a>
+        <a href="#timeline">Timeline</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="https://www.uniontownymca.org/">Main Website</a>
+        <a href="#give">Make a Gift</a>
+        <a href="mailto:info@uniontownymca.org">Email Us</a>
+        <a href="tel:+17244388238">Call Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Uniontown Area YMCA. All rights reserved.</span>
+      <span>Our Community. Our Y. Our Future.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Smooth scroll for navigation
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Close mobile menu if open
+      document.getElementById('navLinks').classList.remove('open');
+    }
+  });
+});
+
+// Scroll-based nav shadow
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.campaign-nav');
+  if (window.scrollY > 10) {
+    nav.style.boxShadow = '0 2px 24px rgba(0,0,0,0.12)';
+  } else {
+    nav.style.boxShadow = '0 1px 20px rgba(0,0,0,0.08)';
+  }
+});
+
+// Intersection Observer for fade-in animations
+const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -40px 0px' };
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.space-card, .program-card, .impact-card, .testimonial-card, .budget-card, .need-card, .vision-stat-card, .timeline-item, .imagine-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
