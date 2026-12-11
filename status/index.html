@@ -29,11 +29,16 @@
   .uy-eyebrow { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: 0.1em; text-transform: uppercase; }
   .uy-title { font-family: var(--font-anthropic-serif); font-weight: 700; font-size: var(--cds-font-size-title); line-height: 1.15; margin: 0; text-wrap: balance; }
 
-  .uy-tabs { display: flex; flex-wrap: wrap; border-top: 2px solid var(--color-fg); border-bottom: 1px solid var(--color-border-line); }
-  .uy-tab { appearance: none; background: none; border: 0; border-radius: 0; padding: var(--cds-pad-sm) var(--cds-pad-md); font: inherit; font-size: var(--cds-font-size-caption); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-fg-muted); cursor: pointer; }
-  .uy-tab:hover { color: var(--color-fg); }
-  .uy-tab[aria-selected="true"] { color: var(--color-bg); background: var(--color-fg); }
-  .uy-tab:focus-visible, .uy-more:focus-visible, .uy-row:focus-visible { outline: 2px solid var(--uy-brand, var(--color-fg)); outline-offset: 1px; }
+  .uy-tabwrap, .uy-foot-nav { display: flex; flex-direction: column; gap: var(--cds-gap-xs); }
+  .uy-foot-nav { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-md); }
+  .uy-tablabel { font-size: var(--cds-font-size-caption); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-fg-muted); }
+  .uy-tabs, .uy-navrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+  .uy-tab, .uy-navbtn { appearance: none; display: flex; justify-content: space-between; align-items: center; gap: var(--cds-gap-sm); min-height: 42px; padding: var(--cds-pad-sm) var(--cds-pad-md); border: 2px solid var(--color-fg); border-radius: 0; background: var(--color-bg); color: var(--color-fg); font: inherit; font-size: var(--cds-font-size-caption); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-align: left; cursor: pointer; }
+  .uy-tab::after, .uy-navbtn::after { content: "\203A"; flex: none; font-size: 1.6em; line-height: 0.8; font-weight: 400; }
+  .uy-tab:hover, .uy-navbtn:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .uy-tab[aria-selected="true"] { color: var(--color-bg); background: var(--color-fg); cursor: default; text-decoration: none; }
+  .uy-tab[aria-selected="true"]::after { content: ""; }
+  .uy-tab:focus-visible, .uy-navbtn:focus-visible, .uy-more:focus-visible, .uy-row:focus-visible { outline: 2px solid var(--uy-brand, var(--color-fg)); outline-offset: 1px; }
 
   .uy-view { display: flex; flex-direction: column; gap: var(--cds-gap-xl); min-width: 0; }
   .uy-view[hidden] { display: none; }
@@ -148,7 +153,7 @@
     .uy-next li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   }
   @media print {
-    .uy-tabs, .uy-more { display: none; }
+    .uy-tabwrap, .uy-foot-nav, .uy-more { display: none; }
     .uy-view + .uy-view { break-before: page; }
   }
 </style>
@@ -166,40 +171,20 @@
         <h1 class="uy-title">Uniontown Area YMCA capital project</h1>
       </div>
     </div>
-    <div class="uy-tabs" role="tablist" aria-label="Report sections">
+    <div class="uy-tabwrap">
+    <div class="uy-tablabel" id="uy-tablabel">Sections</div>
+    <div class="uy-tabs" role="tablist" aria-labelledby="uy-tablabel">
       <button class="uy-tab" type="button" role="tab" id="tab-overview" data-view="overview" aria-controls="overview" aria-selected="true">Overview</button>
       <button class="uy-tab" type="button" role="tab" id="tab-funding" data-view="funding" aria-controls="funding" aria-selected="false" tabindex="-1">Funding</button>
       <button class="uy-tab" type="button" role="tab" id="tab-budget" data-view="budget" aria-controls="budget" aria-selected="false" tabindex="-1">Budget and scope</button>
       <button class="uy-tab" type="button" role="tab" id="tab-usda" data-view="usda" aria-controls="usda" aria-selected="false" tabindex="-1">USDA application</button>
       <button class="uy-tab" type="button" role="tab" id="tab-dates" data-view="dates" aria-controls="dates" aria-selected="false" tabindex="-1">Dates and open questions</button>
     </div>
+    </div>
   </header>
 
   <!-- ============ Overview ============ -->
   <section class="uy-view" id="overview" role="tabpanel" aria-labelledby="tab-overview">
-
-    <div class="uy-tiles" id="headline">
-      <div class="uy-card" id="tile-total" data-embeddable>
-        <div class="uy-label">Project cost</div>
-        <div class="uy-big dash-skeleton" data-draw="v-total" data-source="summary" data-field="project_total" data-row="0">—</div>
-        <div class="uy-sub">SF-424 signed July 24, 2026. Estimate under revision.</div>
-      </div>
-      <div class="uy-card" id="tile-pledged" data-embeddable>
-        <div class="uy-label">Pledged</div>
-        <div class="uy-big dash-skeleton" data-draw="v-pledged" data-source="summary" data-field="pledged" data-row="0">—</div>
-        <div class="uy-sub"><span data-draw="v-firm" data-source="summary" data-field="pledged_firm" data-row="0">—</span> signed or committed; <span data-draw="v-verbal" data-source="summary" data-field="pledged_verbal" data-row="0">—</span> verbal</div>
-      </div>
-      <div class="uy-card" id="tile-usda" data-embeddable>
-        <div class="uy-label">USDA loan requested</div>
-        <div class="uy-big dash-skeleton" data-draw="v-usda" data-source="summary" data-field="usda_requested" data-row="0">—</div>
-        <div class="uy-sub">Ruled eligible. Amount not set by USDA.</div>
-      </div>
-      <div class="uy-card" id="tile-gap" data-embeddable>
-        <div class="uy-label">No committed source</div>
-        <div class="uy-big dash-skeleton" data-draw="v-gap" data-source="summary" data-field="uncommitted" data-row="0">—</div>
-        <div class="uy-sub"><span data-draw="v-gap-pct" data-source="summary" data-field="uncommitted_pct" data-row="0">—</span> of project cost</div>
-      </div>
-    </div>
 
     <div class="uy-sec" id="stack">
       <h2 class="uy-h2">Capital stack</h2>
@@ -228,18 +213,6 @@
     </div>
 
     <div class="uy-pair">
-      <div class="uy-sec" id="attention" data-embeddable>
-        <h2 class="uy-h2">Exceptions</h2>
-        <ul class="uy-attn dash-skeleton" data-draw="attention" data-source="attention"></ul>
-      </div>
-      <div class="uy-sec" id="coming-up" data-embeddable>
-        <h2 class="uy-h2">Next dates</h2>
-        <ol class="uy-next dash-skeleton" data-draw="upcoming" data-source="upcoming"></ol>
-        <p class="uy-note"><button class="uy-more" type="button" data-goto="dates">All dates and open questions</button></p>
-      </div>
-    </div>
-
-    <div class="uy-pair">
       <div class="uy-sec" id="usda-summary" data-embeddable>
         <h2 class="uy-h2">USDA application</h2>
         <p class="uy-duebig">Due <b data-draw="due-when" data-source="dates" data-field="when" data-where="key=usda_app">—</b> (<b data-draw="due-days" data-source="countdown">—</b>)</p>
@@ -260,10 +233,71 @@
         <p class="uy-note">Goals as discussed at the November 6 cabinet meeting. Not formally adopted.</p>
       </div>
     </div>
+
+    <div class="uy-tiles" id="headline">
+      <div class="uy-card" id="tile-total" data-embeddable>
+        <div class="uy-label">Project cost</div>
+        <div class="uy-big dash-skeleton" data-draw="v-total" data-source="summary" data-field="project_total" data-row="0">—</div>
+        <div class="uy-sub">SF-424 signed July 24, 2026. Estimate under revision.</div>
+      </div>
+      <div class="uy-card" id="tile-pledged" data-embeddable>
+        <div class="uy-label">Pledged</div>
+        <div class="uy-big dash-skeleton" data-draw="v-pledged" data-source="summary" data-field="pledged" data-row="0">—</div>
+        <div class="uy-sub"><span data-draw="v-firm" data-source="summary" data-field="pledged_firm" data-row="0">—</span> signed or committed; <span data-draw="v-verbal" data-source="summary" data-field="pledged_verbal" data-row="0">—</span> verbal</div>
+      </div>
+      <div class="uy-card" id="tile-usda" data-embeddable>
+        <div class="uy-label">USDA loan requested</div>
+        <div class="uy-big dash-skeleton" data-draw="v-usda" data-source="summary" data-field="usda_requested" data-row="0">—</div>
+        <div class="uy-sub">Ruled eligible. Amount not set by USDA.</div>
+      </div>
+      <div class="uy-card" id="tile-gap" data-embeddable>
+        <div class="uy-label">No committed source</div>
+        <div class="uy-big dash-skeleton" data-draw="v-gap" data-source="summary" data-field="uncommitted" data-row="0">—</div>
+        <div class="uy-sub"><span data-draw="v-gap-pct" data-source="summary" data-field="uncommitted_pct" data-row="0">—</span> of project cost</div>
+      </div>
+    </div>
+
+    <div class="uy-pair">
+      <div class="uy-sec" id="attention" data-embeddable>
+        <h2 class="uy-h2">Exceptions</h2>
+        <ul class="uy-attn dash-skeleton" data-draw="attention" data-source="attention"></ul>
+      </div>
+      <div class="uy-sec" id="coming-up" data-embeddable>
+        <h2 class="uy-h2">Next dates</h2>
+        <ol class="uy-next dash-skeleton" data-draw="upcoming" data-source="upcoming"></ol>
+        <p class="uy-note"><button class="uy-more" type="button" data-goto="dates">All dates and open questions</button></p>
+      </div>
+    </div>
+
   </section>
 
   <!-- ============ Funding ============ -->
   <section class="uy-view" id="funding" role="tabpanel" aria-labelledby="tab-funding" hidden>
+    <div class="uy-sec" id="funding-charts">
+      <h2 class="uy-h2">Funding summary</h2>
+      <div class="uy-pair">
+        <div class="uy-card" id="funding-status-chart" data-embeddable>
+          <h3 class="uy-h3">Project cost by funding status</h3>
+          <div class="uy-pie">
+            <div class="uy-piechart dash-skeleton" data-draw="pie-today" data-source="stack_today"></div>
+            <ul class="uy-legend">
+              <li><i class="uy-sw" data-sw="firm"></i><span class="uy-leg-name">Pledged, signed or committed</span><span class="uy-leg-val" data-draw="l-firm" data-source="summary" data-field="pledged_firm" data-row="0">—</span><span class="uy-leg-pct" data-draw="today-pct" data-source="stack_today" data-field="pct" data-where="key=firm">—</span></li>
+              <li><i class="uy-sw" data-sw="verbal"></i><span class="uy-leg-name">Pledged, verbal</span><span class="uy-leg-val" data-draw="l-verbal" data-source="summary" data-field="pledged_verbal" data-row="0">—</span><span class="uy-leg-pct" data-draw="today-pct" data-source="stack_today" data-field="pct" data-where="key=verbal">—</span></li>
+              <li><i class="uy-sw" data-sw="requested"></i><span class="uy-leg-name">USDA loan, requested, not approved</span><span class="uy-leg-val" data-draw="l-usda" data-source="summary" data-field="usda_requested" data-row="0">—</span><span class="uy-leg-pct" data-draw="today-pct" data-source="stack_today" data-field="pct" data-where="key=requested">—</span></li>
+              <li><i class="uy-sw" data-sw="none"></i><span class="uy-leg-name">No committed source</span><span class="uy-leg-val" data-draw="l-gap" data-source="summary" data-field="uncommitted" data-row="0">—</span><span class="uy-leg-pct" data-draw="today-pct" data-source="stack_today" data-field="pct" data-where="key=none">—</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="uy-card" id="pledges-by-gift" data-embeddable>
+          <h3 class="uy-h3">Campaign pledges by gift</h3>
+          <div class="uy-pie">
+            <div class="uy-piechart dash-skeleton" data-draw="pie-pledges" data-source="pledge_parts"></div>
+            <ul class="uy-legend" data-draw="legend-pledges" data-source="pledge_parts"></ul>
+          </div>
+          <p class="uy-note">Signed, committed and verbal pledges only.</p>
+        </div>
+      </div>
+    </div>
     <div class="uy-sec" id="funding-building">
       <h2 class="uy-h2">Funding: building project</h2>
       <div class="uy-toolbar">
@@ -284,17 +318,10 @@
       </div>
 
       <h3 class="uy-h3">Campaign pledges</h3>
-      <div class="uy-card" id="pledges-by-gift" data-embeddable>
-        <div class="uy-pie">
-          <div class="uy-piechart dash-skeleton" data-draw="pie-pledges" data-source="pledge_parts"></div>
-          <ul class="uy-legend" data-draw="legend-pledges" data-source="pledge_parts"></ul>
-        </div>
-      </div>
       <div class="uy-list uy-cols-fund">
         <div class="uy-lhead" aria-hidden="true"><span></span><span>Gift</span><span class="uy-r">Amount</span><span>Status</span><span>As of</span></div>
         <div class="uy-lbody dash-skeleton" data-draw="rows-funding-pledges" data-source="funding"></div>
       </div>
-      <p class="uy-note">The chart counts signed, committed and verbal pledges only.</p>
 
       <h3 class="uy-h3">Other sources under pursuit</h3>
       <div class="uy-list uy-cols-leads">
@@ -341,14 +368,28 @@
 
   <!-- ============ Budget and scope ============ -->
   <section class="uy-view" id="budget" role="tabpanel" aria-labelledby="tab-budget" hidden>
-    <div class="uy-sec" id="budget-uses">
-      <h2 class="uy-h2">Uses of funds, as filed with USDA</h2>
-      <div class="uy-card" id="uses-chart" data-embeddable>
-        <div class="uy-pie">
-          <div class="uy-piechart dash-skeleton" data-draw="pie-uses" data-source="uses_share"></div>
-          <ul class="uy-legend" data-draw="legend-uses" data-source="uses_share"></ul>
+    <div class="uy-sec" id="budget-charts">
+      <h2 class="uy-h2">Budget summary</h2>
+      <div class="uy-pair">
+        <div class="uy-card" id="uses-chart" data-embeddable>
+          <h3 class="uy-h3">Uses of funds by cost line</h3>
+          <div class="uy-pie">
+            <div class="uy-piechart dash-skeleton" data-draw="pie-uses" data-source="uses_share"></div>
+            <ul class="uy-legend" data-draw="legend-uses" data-source="uses_share"></ul>
+          </div>
+        </div>
+        <div class="uy-card" id="areas-chart" data-embeddable>
+          <h3 class="uy-h3">Construction budget by building area</h3>
+          <div class="uy-pie">
+            <div class="uy-piechart dash-skeleton" data-draw="pie-areas" data-source="areas_top"></div>
+            <ul class="uy-legend" data-draw="legend-areas" data-source="areas_top"></ul>
+          </div>
+          <p class="uy-note">Seven largest areas; all other lines grouped.</p>
         </div>
       </div>
+    </div>
+    <div class="uy-sec" id="budget-uses">
+      <h2 class="uy-h2">Uses of funds, as filed with USDA</h2>
       <p class="uy-note">SF-424C construction budget, signed July 24, 2026. Total <b data-draw="v-uses-total" data-source="budget_totals" data-field="uses_total" data-row="0">—</b>. Planned source per line is from the working budget of May 2026.</p>
       <div class="uy-tablewrap dash-skeleton">
         <table class="uy-table" data-source="uses_share" data-row-key="line_no">
@@ -366,13 +407,7 @@
 
     <div class="uy-sec" id="budget-areas">
       <h2 class="uy-h2">Construction budget by building area</h2>
-      <div class="uy-card" id="areas-chart" data-embeddable>
-        <div class="uy-pie">
-          <div class="uy-piechart dash-skeleton" data-draw="pie-areas" data-source="areas_top"></div>
-          <ul class="uy-legend" data-draw="legend-areas" data-source="areas_top"></ul>
-        </div>
-      </div>
-      <p class="uy-note">Total <b data-draw="v-areas-total" data-source="budget_totals" data-field="areas_total" data-row="0">—</b>, covering the demolition, construction and contingency lines above. The chart shows the seven largest areas and groups the rest. Source: preliminary budget of November 2024, to be replaced by Desmone's updated estimate.</p>
+      <p class="uy-note">Total <b data-draw="v-areas-total" data-source="budget_totals" data-field="areas_total" data-row="0">—</b>, covering the demolition, construction and contingency lines above. Source: preliminary budget of November 2024, to be replaced by Desmone's updated estimate.</p>
       <div class="uy-tablewrap dash-skeleton">
         <table class="uy-table" data-source="areas_share" data-row-key="id">
           <thead><tr>
@@ -485,10 +520,21 @@
     </div>
   </section>
 
+  <nav class="uy-foot-nav" aria-labelledby="uy-navlabel">
+    <div class="uy-tablabel" id="uy-navlabel">Go to section</div>
+    <div class="uy-navrow">
+      <button class="uy-navbtn" type="button" data-goto="overview" hidden>Overview</button>
+      <button class="uy-navbtn" type="button" data-goto="funding">Funding</button>
+      <button class="uy-navbtn" type="button" data-goto="budget">Budget and scope</button>
+      <button class="uy-navbtn" type="button" data-goto="usda">USDA application</button>
+      <button class="uy-navbtn" type="button" data-goto="dates">Dates and open questions</button>
+    </div>
+  </nav>
+
   <footer class="uy-foot" id="about">
     <div><b>Uniontown Area YMCA</b> · (724) 438-2584 · www.uniontownymca.org</div>
     <div>Prepared by Nicholas Daly Creative Services for the capital campaign cabinet. Statuses are read from meeting notes, grant files and email; each carries the date it was last confirmed.</div>
-    <div>Figures as of December 11, 2026. This page is a fixed copy and does not update on its own.</div>
+    <div>Figures as of December 11, 2026. Updated as new information comes in.</div>
   </footer>
 
 </div>
@@ -1224,9 +1270,10 @@
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
     });
+    document.querySelectorAll('.uy .uy-foot-nav [data-goto]').forEach((b) => { b.hidden = b.dataset.goto === id; });
     if (!o.initial) redraw(view);
     if (o.link && typeof dash.setLink === 'function') { try { dash.setLink(id); } catch (e) { /* link stays as it was */ } }
-    if (o.scroll) { const bar = document.querySelector('.uy .uy-tabs'); if (bar) bar.scrollIntoView({ block: 'start' }); }
+    if (o.scroll) { const bar = document.querySelector('.uy .uy-tabwrap'); if (bar) bar.scrollIntoView({ block: 'start' }); }
     return true;
   }
   document.querySelectorAll('.uy .uy-tab').forEach((tab) => {
