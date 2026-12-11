@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Uniontown Area YMCA capital project status</title>
+<style>
+  :root { --color-fg:#1a1f24;--color-fg-muted:#566370;--color-bg:#ffffff;--color-panel:#ffffff;--color-border-line:#c9d1d9;--color-ok:#006300;--color-warn:#734500;--color-bad:#8e2626;--cds-chart-muted:#c9d3dc;--chart-0:#0089d0;--chart-1:#f47920;--chart-2:#01a490;--chart-3:#5c2e91;--chart-4:#92278f;--chart-5:#fcaf17;--chart-6:#00aeef;--chart-7:#0060af;
+    --font-anthropic-sans: Verdana, Geneva, Tahoma, sans-serif; --font-anthropic-serif: Cachet, Verdana, Geneva, Tahoma, sans-serif;
+    --cds-font-size-caption: 11px; --cds-font-size-body: 13px; --cds-font-size-heading: 16px; --cds-font-size-title: 26px; --cds-font-weight-medium: 600;
+    --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 20px; --cds-gap-xl: 32px;
+    --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 16px; --cds-pad-xl: 24px;
+    --cds-radius: 0px; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --color-fg:#eef3f7;--color-fg-muted:#93a1b0;--color-bg:#0d141c;--color-panel:#0d141c;--color-border-line:#2c3a4a;--color-ok:#0ca30c;--color-warn:#db9300;--color-bad:#ec7e7e;--cds-chart-muted:#3a4a5c;--chart-0:#00aeef;--chart-1:#f58d3d;--chart-2:#20bdbe;--chart-3:#9b7fd1;--chart-4:#c85cc4;--chart-5:#fcaf17;--chart-6:#7fd3f7;--chart-7:#4d8fd6; color-scheme: dark; } }
+  @media print { :root { --color-fg:#1a1f24;--color-fg-muted:#566370;--color-bg:#ffffff;--color-panel:#ffffff;--color-border-line:#c9d1d9;--color-ok:#006300;--color-warn:#734500;--color-bad:#8e2626;--cds-chart-muted:#c9d3dc;--chart-0:#0089d0;--chart-1:#f47920;--chart-2:#01a490;--chart-3:#5c2e91;--chart-4:#92278f;--chart-5:#fcaf17;--chart-6:#00aeef;--chart-7:#0060af; color-scheme: light; } }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+  [hidden] { display: none !important; }
+  img { max-width: 100%; }
+
+  /* Layout: a flat status report. Logo, title and five tabs; ruled sections; pie charts with value tables beside them; rows that expand for notes. */
+  .uy { container-type: inline-size; display: flex; flex-direction: column; gap: var(--cds-gap-lg); max-width: 1120px; margin-inline: auto; color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); line-height: 1.4; }
+  .uy-head { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+  .uy-brand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-md); }
+  .uy-logo { flex: none; background: #fff; padding: 4px 6px; line-height: 0; }
+  .uy-logo img { display: block; height: 46px; width: auto; max-width: 100%; }
+  .uy-brandtext { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 14rem; }
+  .uy-eyebrow { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .uy-title { font-family: var(--font-anthropic-serif); font-weight: 700; font-size: var(--cds-font-size-title); line-height: 1.15; margin: 0; text-wrap: balance; }
+
+  .uy-tabs { display: flex; flex-wrap: wrap; border-top: 2px solid var(--color-fg); border-bottom: 1px solid var(--color-border-line); }
+  .uy-tab { appearance: none; background: none; border: 0; border-radius: 0; padding: var(--cds-pad-sm) var(--cds-pad-md); font: inherit; font-size: var(--cds-font-size-caption); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-fg-muted); cursor: pointer; }
+  .uy-tab:hover { color: var(--color-fg); }
+  .uy-tab[aria-selected="true"] { color: var(--color-bg); background: var(--color-fg); }
+  .uy-tab:focus-visible, .uy-more:focus-visible, .uy-row:focus-visible { outline: 2px solid var(--uy-brand, var(--color-fg)); outline-offset: 1px; }
+
+  .uy-view { display: flex; flex-direction: column; gap: var(--cds-gap-xl); min-width: 0; }
+  .uy-view[hidden] { display: none; }
+  .uy-sec { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+  .uy-card { display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+  .uy-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--cds-gap-xl) var(--cds-gap-xl); align-items: start; }
+  .uy-h2 { margin: 0; padding-bottom: var(--cds-pad-xs); border-bottom: 2px solid var(--color-fg); font-size: var(--cds-font-size-caption); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .uy-h3 { margin: 0; font-size: var(--cds-font-size-body); font-weight: 700; }
+  .uy-note { margin: 0; max-width: 84ch; font-size: var(--cds-font-size-caption); line-height: 1.5; color: var(--color-fg-muted); }
+  .uy-note b, .uy-duebig b, .uy-callout b { font-weight: 700; color: var(--color-fg); font-variant-numeric: tabular-nums; }
+  .uy-duebig { margin: 0; line-height: 1.45; }
+  .uy-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; font-variant-numeric: tabular-nums; }
+
+  /* Headline figures: one ruled strip */
+  .uy-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md) var(--cds-gap-lg); }
+  .uy-tiles .uy-card { gap: 2px; padding-top: var(--cds-pad-sm); border-top: 2px solid var(--color-fg); }
+  .uy-label { font-size: var(--cds-font-size-caption); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-fg-muted); }
+  .uy-big { font-family: var(--font-anthropic-serif); font-weight: 700; font-size: var(--cds-font-size-title); line-height: 1.15; font-variant-numeric: tabular-nums; min-height: 1.15em; }
+
+  /* Pie charts with their value tables */
+  .uy-pie { display: grid; grid-template-columns: minmax(110px, 160px) minmax(0, 1fr); gap: var(--cds-gap-md) var(--cds-gap-lg); align-items: center; }
+  .uy-piechart { min-height: 110px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .uy-piechart svg { display: block; width: 100%; height: auto; }
+  .uy-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 3rem; border-top: 1px solid var(--color-border-line); }
+  .uy-legend li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 3.4em; gap: var(--cds-gap-sm); align-items: baseline; padding: 3px 0; border-bottom: 1px solid var(--color-border-line); min-width: 0; }
+  .uy-legend-count li { grid-template-columns: 10px minmax(0, 1fr) auto; }
+  .uy-sw { width: 10px; height: 10px; display: inline-block; background: var(--cds-chart-muted); }
+  .uy-leg-val { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+  .uy-leg-pct { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+  .uy-goals { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--cds-gap-md); min-height: 4.5rem; }
+  .uy-goals li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--cds-gap-md); align-items: center; min-width: 0; }
+  .uy-goalpie svg { display: block; width: 100%; height: auto; }
+  .uy-goaltext { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .uy-goal-name { font-weight: 700; }
+  .uy-goal-pct { font-variant-numeric: tabular-nums; }
+
+  /* Overview lists */
+  .uy-attn, .uy-next { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 4.5rem; }
+  .uy-attn li, .uy-next li { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: var(--cds-pad-sm) 0; border-bottom: 1px solid var(--color-border-line); }
+  .uy-attn li:first-child, .uy-next li:first-child { padding-top: 0; }
+  .uy-attn .uy-pill { font-weight: 700; }
+  .uy-attn .uy-sub { padding-left: 1em; }
+  .uy-next li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: var(--cds-gap-md); }
+  .uy-next-when { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .uy-next-what { color: var(--color-fg-muted); line-height: 1.45; }
+
+  /* Tables */
+  .uy-tablewrap { overflow-x: auto; min-height: 5rem; }
+  .uy-table { border-collapse: collapse; width: 100%; min-width: 440px; }
+  .uy-table th { text-align: left; font-size: var(--cds-font-size-caption); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-fg); white-space: nowrap; }
+  .uy-table td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; line-height: 1.45; }
+  .uy-table th:first-child, .uy-table td:first-child { padding-left: 0; }
+  .uy-table th.uy-num, .uy-table td.uy-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .uy-table td.uy-lead { font-weight: 700; min-width: 8rem; }
+  .uy-table td.uy-when { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .uy-table td.uy-long { min-width: 16rem; color: var(--color-fg-muted); }
+  .uy-table td.uy-muted, .uy-table tr.uy-past td { color: var(--color-fg-muted); }
+  .uy-table-narrow { min-width: 320px; }
+  .uy-cellnote { display: block; margin-top: 2px; font-weight: 400; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; max-width: 60ch; }
+
+  /* Status markers */
+  .uy-pill { display: inline-flex; align-items: baseline; gap: 0.45em; }
+  .uy-pill::before { content: ""; flex: none; width: 0.55em; height: 0.55em; box-sizing: border-box; border: 2px solid var(--color-fg-muted); }
+  .uy-pill-ok::before { background: var(--color-ok); border-color: var(--color-ok); }
+  .uy-pill-active::before { border-color: var(--color-ok); }
+  .uy-pill-wait::before { background: var(--color-warn); border-color: var(--color-warn); }
+  .uy-pill-risk::before { background: var(--color-bad); border-color: var(--color-bad); }
+  .uy-key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-lg); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .uy-callout { margin: 0; padding: var(--cds-pad-xs) var(--cds-pad-md); border-left: 3px solid var(--color-bad); line-height: 1.5; max-width: 84ch; }
+  .uy-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--cds-gap-sm) var(--cds-gap-lg); }
+  .uy-more { appearance: none; background: none; border: 0; border-radius: 0; padding: 0; font: inherit; font-size: var(--cds-font-size-caption); font-weight: 700; color: var(--color-fg); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; white-space: nowrap; }
+  .uy-more[aria-pressed="true"] .uy-off, .uy-more[aria-pressed="false"] .uy-on { display: none; }
+  .uy-fail { margin: 0; color: var(--color-fg-muted); }
+
+  /* Lists whose rows expand to show notes */
+  .uy-list { border-bottom: 1px solid var(--color-border-line); }
+  .uy-lbody { min-height: 4rem; }
+  .uy-cols-fund { --uy-cols: 0.8em minmax(0, 1fr) 6.5rem 13rem 6.5rem; --uy-wrap-from: 2; }
+  .uy-cols-leads { --uy-cols: 0.8em minmax(0, 1fr) minmax(0, 0.8fr) 13rem 6.5rem; --uy-wrap-from: 2; }
+  .uy-cols-usda { --uy-cols: 0.8em 1.8rem minmax(0, 1fr) 11rem 12rem; --uy-wrap-from: 3; }
+  .uy-lhead, .uy-row { display: grid; grid-template-columns: var(--uy-cols); gap: 2px var(--cds-gap-md); align-items: baseline; padding: var(--cds-pad-xs) 0; }
+  .uy-lhead { font-size: var(--cds-font-size-caption); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-fg-muted); border-bottom: 1px solid var(--color-fg); }
+  .uy-item { border-bottom: 1px solid var(--color-border-line); }
+  .uy-item:last-child { border-bottom: 0; }
+  .uy-row { line-height: 1.45; list-style: none; }
+  .uy-row::-webkit-details-marker { display: none; }
+  summary.uy-row { cursor: pointer; }
+  .uy-row::before { content: "+"; font-weight: 700; color: var(--color-fg-muted); line-height: 1; }
+  details[open] > .uy-row::before { content: "\2212"; }
+  div.uy-row::before { visibility: hidden; }
+  .uy-c-main { font-weight: 700; min-width: 0; }
+  .uy-r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .uy-c-when { font-variant-numeric: tabular-nums; color: var(--color-fg-muted); }
+  .uy-detail { display: flex; flex-direction: column; gap: var(--cds-gap-xs); padding: 0 0 var(--cds-pad-sm) calc(0.8em + var(--cds-gap-md)); max-width: 84ch; line-height: 1.5; color: var(--color-fg-muted); }
+  .uy-detail p { margin: 0; }
+  .uy-detail b { font-weight: 700; color: var(--color-fg); }
+  .uy-lmsg { margin: 0; padding: var(--cds-pad-sm) 0; color: var(--color-fg-muted); }
+
+  .uy-foot { border-top: 2px solid var(--color-fg); padding-top: var(--cds-pad-sm); display: flex; flex-direction: column; gap: 2px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+  .uy-foot b { font-weight: 700; color: var(--color-fg); }
+
+  @container (max-width: 700px) {
+    .uy-lhead { display: none; }
+    .uy-list { border-top: 1px solid var(--color-fg); }
+    .uy-cols-fund .uy-row, .uy-cols-leads .uy-row { grid-template-columns: 0.8em minmax(0, 1fr) auto; }
+    .uy-cols-usda .uy-row { grid-template-columns: 0.8em 1.6rem minmax(0, 1fr); }
+    .uy-row > .uy-c-wrap { grid-column: var(--uy-wrap-from) / -1; }
+  }
+  @container (max-width: 400px) {
+    .uy-pie { grid-template-columns: minmax(0, 1fr); }
+    .uy-piechart svg { max-width: 150px; }
+    .uy-next li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+  @media print {
+    .uy-tabs, .uy-more { display: none; }
+    .uy-view + .uy-view { break-before: page; }
+  }
+</style>
+</head>
+<body>
+
+
+<div class="uy">
+
+  <header class="uy-head">
+    <div class="uy-brand">
+      <div class="uy-logo"><img src="ymca-logo.png" alt="The Y, YMCA logo" width="720" height="551"></div>
+      <div class="uy-brandtext">
+        <div class="uy-eyebrow">Capital project status report</div>
+        <h1 class="uy-title">Uniontown Area YMCA capital project</h1>
+      </div>
+    </div>
+    <div class="uy-tabs" role="tablist" aria-label="Report sections">
+      <button class="uy-tab" type="button" role="tab" id="tab-overview" data-view="overview" aria-controls="overview" aria-selected="true">Overview</button>
+      <button class="uy-tab" type="button" role="tab" id="tab-funding" data-view="funding" aria-controls="funding" aria-selected="false" tabindex="-1">Funding</button>
+      <button class="uy-tab" type="button" role="tab" id="tab-budget" data-view="budget" aria-controls="budget" aria-selected="false" tabindex="-1">Budget and scope</button>
+      <button class="uy-tab" type="button" role="tab" id="tab-usda" data-view="usda" aria-controls="usda" aria-selected="false" tabindex="-1">USDA application</button>
+      <button class="uy-tab" type="button" role="tab" id="tab-dates" data-view="dates" aria-controls="dates" aria-selected="false" tabindex="-1">Dates and open questions</button>
+    </div>
+  </header>
+
+  <!-- ============ Overview ============ -->
+  <section class="uy-view" id="overview" role="tabpanel" aria-labelledby="tab-overview">
+
+    <div class="uy-tiles" id="headline">
+      <div class="uy-card" id="tile-total" data-embeddable>
+        <div class="uy-label">Project cost</div>
+        <div class="uy-big dash-skeleton" data-draw="v-total" data-source="summary" data-field="project_total" data-row="0">—</div>
+        <div class="uy-sub">SF-424 signed July 24, 2026. Estimate under revision.</div>
+      </div>
+      <div class="uy-card" id="tile-pledged" data-embeddable>
+        <div class="uy-label">Pledged</div>
+        <div class="uy-big dash-skeleton" data-draw="v-pledged" data-source="summary" data-field="pledged" data-row="0">—</div>
+        <div class="uy-sub"><span data-draw="v-firm" data-source="summary" data-field="pledged_firm" data-row="0">—</span> signed or committed; <span data-draw="v-verbal" data-source="summary" data-field="pledged_verbal" data-row="0">—</span> verbal</div>
+      </div>
+      <div class="uy-card" id="tile-usda" data-embeddable>
+        <div class="uy-label">USDA loan requested</div>
+        <div class="uy-big dash-skeleton" data-draw="v-usda" data-source="summary" data-field="usda_requested" data-row="0">—</div>
+        <div class="uy-sub">Ruled eligible. Amount not set by USDA.</div>
+      </div>
+      <div class="uy-card" id="tile-gap" data-embeddable>
+        <div class="uy-label">No committed source</div>
+        <div class="uy-big dash-skeleton" data-draw="v-gap" data-source="summary" data-field="uncommitted" data-row="0">—</div>
+        <div class="uy-sub"><span data-draw="v-gap-pct" data-source="summary" data-field="uncommitted_pct" data-row="0">—</span> of project cost</div>
+      </div>
+    </div>
+
+    <div class="uy-sec" id="stack">
+      <h2 class="uy-h2">Capital stack</h2>
+      <div class="uy-pair">
+        <div class="uy-card" id="stack-today" data-embeddable>
+          <h3 class="uy-h3">Evolving capital stack: current status</h3>
+          <div class="uy-pie">
+            <div class="uy-piechart dash-skeleton" data-draw="pie-today" data-source="stack_today"></div>
+            <ul class="uy-legend" id="today-legend">
+              <li data-part="firm"><i class="uy-sw" data-sw="firm"></i><span class="uy-leg-name">Pledged, signed or committed</span><span class="uy-leg-val" data-draw="l-firm" data-source="summary" data-field="pledged_firm" data-row="0">—</span><span class="uy-leg-pct" data-draw="today-pct" data-source="stack_today" data-field="pct" data-where="key=firm">—</span></li>
+              <li data-part="verbal"><i class="uy-sw" data-sw="verbal"></i><span class="uy-leg-name">Pledged, verbal</span><span class="uy-leg-val" data-draw="l-verbal" data-source="summary" data-field="pledged_verbal" data-row="0">—</span><span class="uy-leg-pct" data-draw="today-pct" data-source="stack_today" data-field="pct" data-where="key=verbal">—</span></li>
+              <li data-part="requested"><i class="uy-sw" data-sw="requested"></i><span class="uy-leg-name">USDA loan, requested, not approved</span><span class="uy-leg-val" data-draw="l-usda" data-source="summary" data-field="usda_requested" data-row="0">—</span><span class="uy-leg-pct" data-draw="today-pct" data-source="stack_today" data-field="pct" data-where="key=requested">—</span></li>
+              <li data-part="none"><i class="uy-sw" data-sw="none"></i><span class="uy-leg-name">No committed source</span><span class="uy-leg-val" data-draw="l-gap" data-source="summary" data-field="uncommitted" data-row="0">—</span><span class="uy-leg-pct" data-draw="today-pct" data-source="stack_today" data-field="pct" data-where="key=none">—</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="uy-card" id="stack-target" data-embeddable>
+          <h3 class="uy-h3">Aspirational capital stack: as filed with USDA</h3>
+          <div class="uy-pie">
+            <div class="uy-piechart dash-skeleton" data-draw="pie-target" data-source="stack_target"></div>
+            <ul class="uy-legend" data-draw="legend-target" data-source="stack_target"></ul>
+          </div>
+        </div>
+      </div>
+      <p class="uy-note">Both charts total the full project cost. The state share combines RACP and Statewide LSA. The cabinet has not set the campaign's private goal; a larger private share would change the filed mix. <button class="uy-more" type="button" data-goto="funding">Funding detail</button></p>
+    </div>
+
+    <div class="uy-pair">
+      <div class="uy-sec" id="attention" data-embeddable>
+        <h2 class="uy-h2">Exceptions</h2>
+        <ul class="uy-attn dash-skeleton" data-draw="attention" data-source="attention"></ul>
+      </div>
+      <div class="uy-sec" id="coming-up" data-embeddable>
+        <h2 class="uy-h2">Next dates</h2>
+        <ol class="uy-next dash-skeleton" data-draw="upcoming" data-source="upcoming"></ol>
+        <p class="uy-note"><button class="uy-more" type="button" data-goto="dates">All dates and open questions</button></p>
+      </div>
+    </div>
+
+    <div class="uy-pair">
+      <div class="uy-sec" id="usda-summary" data-embeddable>
+        <h2 class="uy-h2">USDA application</h2>
+        <p class="uy-duebig">Due <b data-draw="due-when" data-source="dates" data-field="when" data-where="key=usda_app">—</b> (<b data-draw="due-days" data-source="countdown">—</b>)</p>
+        <div class="uy-pie">
+          <div class="uy-piechart dash-skeleton" data-draw="pie-usda" data-source="usda_status"></div>
+          <ul class="uy-legend uy-legend-count" aria-label="USDA items by status">
+            <li data-ukey="risk"><i class="uy-sw" data-usw="risk"></i><span class="uy-leg-name">USDA is waiting on</span><span class="uy-leg-val" data-draw="c-risk" data-source="usda_counts" data-field="waiting_on_y" data-row="0">—</span></li>
+            <li data-ukey="active"><i class="uy-sw" data-usw="active"></i><span class="uy-leg-name">In progress</span><span class="uy-leg-val" data-draw="c-active" data-source="usda_counts" data-field="in_progress" data-row="0">—</span></li>
+            <li data-ukey="wait"><i class="uy-sw" data-usw="wait"></i><span class="uy-leg-name">To confirm</span><span class="uy-leg-val" data-draw="c-wait" data-source="usda_counts" data-field="to_confirm" data-row="0">—</span></li>
+            <li data-ukey="none"><i class="uy-sw" data-usw="none"></i><span class="uy-leg-name">Not started or later</span><span class="uy-leg-val" data-draw="c-none" data-source="usda_counts" data-field="not_started" data-row="0">—</span></li>
+          </ul>
+        </div>
+        <p class="uy-note"><button class="uy-more" type="button" data-goto="usda">USDA checklist</button></p>
+      </div>
+      <div class="uy-sec" id="campaign-goals" data-embeddable>
+        <h2 class="uy-h2">Pledges against goals</h2>
+        <ul class="uy-goals dash-skeleton" data-draw="goals" data-source="progress"></ul>
+        <p class="uy-note">Goals as discussed at the November 6 cabinet meeting. Not formally adopted.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Funding ============ -->
+  <section class="uy-view" id="funding" role="tabpanel" aria-labelledby="tab-funding" hidden>
+    <div class="uy-sec" id="funding-building">
+      <h2 class="uy-h2">Funding: building project</h2>
+      <div class="uy-toolbar">
+        <ul class="uy-key" aria-label="Status key">
+          <li><span class="uy-pill uy-pill-ok">Secured</span></li>
+          <li><span class="uy-pill uy-pill-active">In progress</span></li>
+          <li><span class="uy-pill uy-pill-wait">Pending</span></li>
+          <li><span class="uy-pill uy-pill-risk">At risk</span></li>
+          <li><span class="uy-pill uy-pill-none">Not started</span></li>
+        </ul>
+        <button class="uy-more" type="button" data-expand="rows-funding-gov rows-funding-pledges rows-leads" aria-pressed="false"><span class="uy-off">Expand all</span><span class="uy-on">Collapse all</span></button>
+      </div>
+
+      <h3 class="uy-h3">Loans and grants</h3>
+      <div class="uy-list uy-cols-fund">
+        <div class="uy-lhead" aria-hidden="true"><span></span><span>Source</span><span class="uy-r">Amount</span><span>Status</span><span>As of</span></div>
+        <div class="uy-lbody dash-skeleton" data-draw="rows-funding-gov" data-source="funding"></div>
+      </div>
+
+      <h3 class="uy-h3">Campaign pledges</h3>
+      <div class="uy-card" id="pledges-by-gift" data-embeddable>
+        <div class="uy-pie">
+          <div class="uy-piechart dash-skeleton" data-draw="pie-pledges" data-source="pledge_parts"></div>
+          <ul class="uy-legend" data-draw="legend-pledges" data-source="pledge_parts"></ul>
+        </div>
+      </div>
+      <div class="uy-list uy-cols-fund">
+        <div class="uy-lhead" aria-hidden="true"><span></span><span>Gift</span><span class="uy-r">Amount</span><span>Status</span><span>As of</span></div>
+        <div class="uy-lbody dash-skeleton" data-draw="rows-funding-pledges" data-source="funding"></div>
+      </div>
+      <p class="uy-note">The chart counts signed, committed and verbal pledges only.</p>
+
+      <h3 class="uy-h3">Other sources under pursuit</h3>
+      <div class="uy-list uy-cols-leads">
+        <div class="uy-lhead" aria-hidden="true"><span></span><span>Source</span><span>Amount</span><span>Status</span><span>As of</span></div>
+        <div class="uy-lbody dash-skeleton" data-draw="rows-leads" data-source="leads"></div>
+      </div>
+      <p class="uy-note">Not counted in the capital stack.</p>
+    </div>
+
+    <div class="uy-sec" id="campaign">
+      <h2 class="uy-h2">Capital campaign</h2>
+      <div class="uy-card" id="campaign-goals-detail" data-embeddable>
+        <h3 class="uy-h3">Pledges against goals</h3>
+        <ul class="uy-goals dash-skeleton" data-draw="goals" data-source="progress"></ul>
+        <p class="uy-note">Goals as discussed at the November 6 cabinet meeting. Not formally adopted.</p>
+      </div>
+      <h3 class="uy-h3">Naming and giving levels</h3>
+      <div class="uy-tablewrap dash-skeleton">
+        <table class="uy-table" data-source="levels" data-row-key="id">
+          <thead><tr>
+            <th data-field="level">Level</th>
+            <th data-field="gift">Gift</th>
+            <th data-field="spaces">Named spaces</th>
+            <th data-field="offered">Offered</th>
+          </tr></thead>
+          <tbody data-draw="rows-levels"></tbody>
+        </table>
+      </div>
+      <p class="uy-note">Source: official naming opportunities list, updated May 12, 2026. Individual prospects are not shown.</p>
+    </div>
+
+    <div class="uy-sec" id="side-projects">
+      <h2 class="uy-h2">Court campus and other projects</h2>
+      <div class="uy-toolbar">
+        <p class="uy-note">Funded separately. Not counted in the capital stack. USDA asked that court work stay outside the project under review.</p>
+        <button class="uy-more" type="button" data-expand="rows-funding-side" aria-pressed="false"><span class="uy-off">Expand all</span><span class="uy-on">Collapse all</span></button>
+      </div>
+      <div class="uy-list uy-cols-fund">
+        <div class="uy-lhead" aria-hidden="true"><span></span><span>Project</span><span class="uy-r">Amount</span><span>Status</span><span>As of</span></div>
+        <div class="uy-lbody dash-skeleton" data-draw="rows-funding-side" data-source="funding"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Budget and scope ============ -->
+  <section class="uy-view" id="budget" role="tabpanel" aria-labelledby="tab-budget" hidden>
+    <div class="uy-sec" id="budget-uses">
+      <h2 class="uy-h2">Uses of funds, as filed with USDA</h2>
+      <div class="uy-card" id="uses-chart" data-embeddable>
+        <div class="uy-pie">
+          <div class="uy-piechart dash-skeleton" data-draw="pie-uses" data-source="uses_share"></div>
+          <ul class="uy-legend" data-draw="legend-uses" data-source="uses_share"></ul>
+        </div>
+      </div>
+      <p class="uy-note">SF-424C construction budget, signed July 24, 2026. Total <b data-draw="v-uses-total" data-source="budget_totals" data-field="uses_total" data-row="0">—</b>. Planned source per line is from the working budget of May 2026.</p>
+      <div class="uy-tablewrap dash-skeleton">
+        <table class="uy-table" data-source="uses_share" data-row-key="line_no">
+          <thead><tr>
+            <th class="uy-num" data-field="line_no">Line</th>
+            <th data-field="line">Cost</th>
+            <th class="uy-num" data-field="amount">Amount</th>
+            <th class="uy-num" data-field="pct">Share</th>
+            <th data-field="planned_source">Planned source</th>
+          </tr></thead>
+          <tbody data-draw="rows-uses"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="uy-sec" id="budget-areas">
+      <h2 class="uy-h2">Construction budget by building area</h2>
+      <div class="uy-card" id="areas-chart" data-embeddable>
+        <div class="uy-pie">
+          <div class="uy-piechart dash-skeleton" data-draw="pie-areas" data-source="areas_top"></div>
+          <ul class="uy-legend" data-draw="legend-areas" data-source="areas_top"></ul>
+        </div>
+      </div>
+      <p class="uy-note">Total <b data-draw="v-areas-total" data-source="budget_totals" data-field="areas_total" data-row="0">—</b>, covering the demolition, construction and contingency lines above. The chart shows the seven largest areas and groups the rest. Source: preliminary budget of November 2024, to be replaced by Desmone's updated estimate.</p>
+      <div class="uy-tablewrap dash-skeleton">
+        <table class="uy-table" data-source="areas_share" data-row-key="id">
+          <thead><tr>
+            <th data-field="area">Area</th>
+            <th class="uy-num" data-field="sq_ft">Size</th>
+            <th class="uy-num" data-field="amount">Budget</th>
+            <th class="uy-num" data-field="pct">Share</th>
+          </tr></thead>
+          <tbody data-draw="rows-areas"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="uy-sec" id="budget-spent">
+      <h2 class="uy-h2">Paid to date</h2>
+      <p class="uy-note">Total <b data-draw="v-spent-total" data-source="budget_totals" data-field="spent_total" data-row="0">—</b> as of February 20, 2026. The working budget notes that the roof and earlier vendor costs can count toward the project. No USDA confirmation of that was found in the files.</p>
+      <div class="uy-tablewrap dash-skeleton">
+        <table class="uy-table uy-table-narrow" data-source="spent" data-row-key="id">
+          <thead><tr>
+            <th data-field="item">Item</th>
+            <th data-field="when">Period</th>
+            <th class="uy-num" data-field="amount">Amount</th>
+          </tr></thead>
+          <tbody data-draw="rows-spent"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="uy-sec" id="scope">
+      <h2 class="uy-h2">Scope of work</h2>
+      <h3 class="uy-h3">Building project</h3>
+      <div class="uy-tablewrap dash-skeleton">
+        <table class="uy-table" data-source="scope" data-row-key="id">
+          <thead><tr>
+            <th data-field="part">Part</th>
+            <th data-field="includes">Includes</th>
+            <th data-field="status">Status</th>
+          </tr></thead>
+          <tbody data-draw="rows-scope-main"></tbody>
+        </table>
+      </div>
+      <h3 class="uy-h3">Separate projects</h3>
+      <div class="uy-tablewrap dash-skeleton">
+        <table class="uy-table" data-source="scope" data-row-key="id">
+          <thead><tr>
+            <th data-field="part">Part</th>
+            <th data-field="includes">Includes</th>
+            <th data-field="status">Status</th>
+          </tr></thead>
+          <tbody data-draw="rows-scope-side"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ USDA application ============ -->
+  <section class="uy-view" id="usda" role="tabpanel" aria-labelledby="tab-usda" hidden>
+    <div class="uy-sec" id="usda-checklist">
+      <h2 class="uy-h2">USDA application</h2>
+      <p class="uy-duebig">Full application due <b data-draw="due-when" data-source="dates" data-field="when" data-where="key=usda_app">—</b> (<b data-draw="due-days" data-source="countdown">—</b>). Pre-application review letter of August 27, 2026: <b data-draw="c-total" data-source="usda_counts" data-field="total" data-row="0">—</b> items.</p>
+      <p class="uy-callout" data-when="usda-blocked">USDA review cannot begin without <b data-draw="usda-blockers" data-source="usda" data-field="short">—</b>.</p>
+      <div class="uy-card" id="usda-status-chart" data-embeddable>
+        <div class="uy-pie">
+          <div class="uy-piechart dash-skeleton" data-draw="pie-usda" data-source="usda_status"></div>
+          <ul class="uy-legend uy-legend-count" aria-label="Items by status">
+            <li data-ukey="risk"><i class="uy-sw" data-usw="risk"></i><span class="uy-leg-name">USDA is waiting on</span><span class="uy-leg-val" data-draw="c-risk" data-source="usda_counts" data-field="waiting_on_y" data-row="0">—</span></li>
+            <li data-ukey="active"><i class="uy-sw" data-usw="active"></i><span class="uy-leg-name">In progress</span><span class="uy-leg-val" data-draw="c-active" data-source="usda_counts" data-field="in_progress" data-row="0">—</span></li>
+            <li data-ukey="wait"><i class="uy-sw" data-usw="wait"></i><span class="uy-leg-name">To confirm</span><span class="uy-leg-val" data-draw="c-wait" data-source="usda_counts" data-field="to_confirm" data-row="0">—</span></li>
+            <li data-ukey="none"><i class="uy-sw" data-usw="none"></i><span class="uy-leg-name">Not started or later</span><span class="uy-leg-val" data-draw="c-none" data-source="usda_counts" data-field="not_started" data-row="0">—</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="uy-toolbar">
+        <p class="uy-note">Sorted by status. Rows expand.</p>
+        <button class="uy-more" type="button" data-expand="rows-usda" aria-pressed="false"><span class="uy-off">Expand all</span><span class="uy-on">Collapse all</span></button>
+      </div>
+      <div class="uy-list uy-cols-usda">
+        <div class="uy-lhead" aria-hidden="true"><span></span><span>Item</span><span>Requirement</span><span>Owner</span><span>Status</span></div>
+        <div class="uy-lbody dash-skeleton" data-draw="rows-usda" data-source="usda"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Dates and open questions ============ -->
+  <section class="uy-view" id="dates" role="tabpanel" aria-labelledby="tab-dates" hidden>
+    <div class="uy-sec" id="key-dates">
+      <h2 class="uy-h2">Key dates</h2>
+      <div class="uy-tablewrap dash-skeleton">
+        <table class="uy-table uy-table-narrow" data-source="dates" data-row-key="key">
+          <thead><tr>
+            <th data-field="when">Date</th>
+            <th data-field="what">Event</th>
+          </tr></thead>
+          <tbody data-draw="rows-dates"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="uy-sec" id="questions">
+      <h2 class="uy-h2">Open questions</h2>
+      <div class="uy-tablewrap dash-skeleton">
+        <table class="uy-table uy-table-narrow" data-source="questions" data-row-key="id">
+          <thead><tr>
+            <th data-field="topic">Topic</th>
+            <th data-field="question">Question</th>
+          </tr></thead>
+          <tbody data-draw="rows-questions"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="uy-foot" id="about">
+    <div><b>Uniontown Area YMCA</b> · (724) 438-2584 · www.uniontownymca.org</div>
+    <div>Prepared by Nicholas Daly Creative Services for the capital campaign cabinet. Statuses are read from meeting notes, grant files and email; each carries the date it was last confirmed.</div>
+    <div>Figures as of December 11, 2026. This page is a fixed copy and does not update on its own.</div>
+  </footer>
+
+</div>
+
+
+<script src="d3.min.js"></script>
+<script>
+// A small stand-in for the dashboard that this page was built in: it holds the data files,
+// works out the derived tables, and runs each drawing on the elements that name it.
+(() => {
+  const FILES = {"funding": "id,track,source,funder,amount,stage,status,flag,as_of,note\nusda_loan,main,USDA Community Facilities direct loan,USDA Rural Development,3224500,requested,Requested; amount not set,active,\"Aug 27, 2026\",\"Pre-application ruled eligible. USDA sets the loan amount after the financial feasibility report, subject to available funds.\"\nstate_racp,main,State grant: Redevelopment Assistance Capital Program (RACP),\"Commonwealth of Pennsylvania, Office of the Budget\",4362022,none,Applied; not funded in the 2026 round,risk,\"Nov 6, 2026\",\"Applied Sept 23, 2025 through South Union Township. The Office of the Budget confirmed on Jul 21, 2026 that the request was not funded in that round, which stayed open for possible further awards. Cabinet notes from Nov 6 describe the project as still listed with a $4.36 million authorization that has not been released, and new announcements are expected in 2027.\"\nstate_lsa,main,\"State grant: Statewide Local Share Account (LSA), building portion\",Commonwealth of Pennsylvania,1000000,none,No application on file,risk,\"Dec 11, 2026\",\"The working budget assigns $1,000,000 of LSA money to the locker rooms. No LSA application for the building was found in the project files. The two LSA items on file are for the court campus.\"\npledge_board,main,Board pledges (7 forms),Capital campaign,298000,firm,Signed,ok,\"Nov 17, 2026\",Pledge forms on file.\npledge_lead,main,Lead commitment,Capital campaign,150000,verbal,Verbal,wait,\"Nov 17, 2026\",Pledge form still to come.\npledge_dec,main,Individual commitment,Capital campaign,100000,firm,Committed; form pending,active,\"Dec 10, 2026\",To be paid over two or three years. Commitment form and a first check expected before the end of 2026.\npledge_wvu,main,WVU Medicine,Capital campaign,50000,firm,Committed; check pending,active,\"Dec 11, 2026\",Committed Oct 14. The transfer is in process. WVU Medicine has also said multi-year support is on its radar for 2027.\npledge_anon,main,Anonymous donor,Capital campaign,30000,firm,Committed; receipt to confirm,active,\"Nov 17, 2026\",\npledge_nov,main,Gift announced at the Nov 6 cabinet meeting,Capital campaign,125000,unconfirmed,To confirm; not counted,wait,\"Nov 6, 2026\",\"Announced at the Nov 6 cabinet meeting. The records do not show whether it is already inside the pledge tracker's $528,000 or in addition to it, so it is left out of every total on this page until that is settled.\"\nlsa_2024,side,Court campus Phase 1: tennis and pickleball courts,\"2024 Statewide LSA, through the Redevelopment Authority of Fayette County\",163531,awarded,Awarded,ok,\"Nov 20, 2026\",\"First bids came in near $700,000 against the $163,531 award and were rejected. To be rebid by trade, aiming for early 2027.\"\nlsa_2026,side,\"Court campus Phase 2: basketball court, walkways and pavilion\",\"2026 Statewide LSA, through the Redevelopment Authority of Fayette County\",249402,requested,Submitted,active,\"Nov 25, 2026\",\"eGrants ID 202611258271. The request is $241,902 for construction, including a 5% contingency, plus $7,500 for design. Decisions expected around September 2027. Paid by reimbursement.\"\nscott,side,Outdoor court lighting,Scott Foundation,153325,requested,On hold at the foundation,wait,\"Nov 20, 2026\",\"Sent Oct 15. Tabled Oct 19 until the foundation has its current application form and an updated lighting quote made out to the Y. The quote was requested from the vendor on Oct 20, Nov 3 and Nov 20 and has not arrived.\"\ncounty_lsa,side,\"Gym floor refinishing, VCT flooring and LED lighting\",Fayette County LSA 2026-27,24500,recommended,Recommended for funding,active,\"Dec 10, 2026\",\"The County included the full request in its application to DCED. Work must not start until the Redevelopment Authority confirms the award, expected within 90 to 120 days.\"\npnc,side,\"Adaptive swim program (program funds, not construction)\",\"PNC Foundation, Safe Waters\",15000,awarded,Awarded,ok,\"Sep 16, 2026\",Funds must be spent within 12 months of the check arriving.\nrhtp,side,Health and wellness equipment and technology,Pennsylvania Rural Health Transformation Program,,prospect,No funding round open,none,\"Nov 3, 2026\",Cannot pay for construction. The Y would take part as the community partner of a hospital or regional applicant.\n", "target": "id,line,amount,note\nusda,USDA loan (federal),3224500,\"SF-424 signed Jul 24, 2026, section 18, federal\"\nstate,State (RACP and Statewide LSA),5362022,\"SF-424 signed Jul 24, 2026, section 18, state\"\nymca,YMCA (applicant),637478,\"SF-424 signed Jul 24, 2026, section 18, applicant\"\nother,Other,400000,\"SF-424 signed Jul 24, 2026, section 18, other\"\n", "uses": "line_no,line,amount,planned_source,note\n1,Administrative and legal expenses,125000,Other private funds,\n4,Architectural and engineering fees,425000,YMCA,\n5,Other architectural and engineering fees,75000,YMCA,\n6,Project inspection fees,150000,Other private funds,\n7,Site work,125000,Other private funds,\n8,Demolition and removal,247500,\"USDA loan, state grants and the YMCA\",\"The May 2026 working budget showed $110,022 on this line. The signed form is $137,478 higher, and the Y's share is higher by the same amount.\"\n9,Construction,7821500,USDA loan and state grants,\"Includes the $500,000 roof line, finished in October 2024, and $275,000 for outdoor pickleball and tennis courts.\"\n13,Contingencies (general conditions),655000,USDA loan and state grants,\n", "areas": "id,area,sq_ft,amount,note\npickleball,Pickleball addition,7300,1375000,New construction.\nlockers,Locker room renovations,3450,1024000,\"General construction, plumbing, HVAC and electrical. The working budget pairs this area with the Statewide LSA money.\"\nfront,\"Front addition, including climbing wall\",2459,880000,\nexercise,Exercise and studio renovations,,808500,\"Painting, flooring, ceilings, HVAC and electrical.\"\ntherapy,Therapy pool addition and pools,1612,583000,\"Addition of $445,500 plus $137,500 for the pools.\"\nroof,Roof replacement,,500000,\"Finished in October 2024 at a cost of $455,000.\"\nnatatorium,Natatorium renovations,6612,396000,\"Painting, pool deck restoration, HVAC and lighting.\"\ncirculation,Circulation areas,5220,385000,\nwindows,Aluminum windows and storefront,,308000,\ndoors,Doors and hardware,,291500,\nevent,Event space,1978,275000,\nfacade,Exterior facade,,275000,\ncourts,Exterior pickleball and tennis courts,,275000,USDA has asked that court work stay outside the project it reviews. See the open questions.\ngym,Gymnasium renovations,7253,220000,\nchildcare,Child care area,2529,115500,A note in the budget worksheet says this work is already done. To confirm.\nsite,Site concrete,,110000,\ndemo,Demolition,,247500,Selective demolition across the building.\ngeneral,General conditions,,655000,Entered on the contingencies line of the USDA form.\n", "spent": "id,item,amount,when,note\nroof,Roof replacement,455000,October 2024,\"Carried at $500,000 in the construction budget.\"\ndesign,Architecture and design,119890,2022 to 2024,Concept design and the architect's early work.\nstudy,Campaign feasibility study,32028,2023 to March 2024,The study is dated February 2024.\nconsulting,\"Project consulting, grant applications and fees\",41100,2024 to February 2026,Includes the 2024 LSA application and the RACP application fee.\n", "leads": "id,source,amount_text,status,flag,as_of,note\ncds,\"Congressional appropriations request (HUD Economic Development Initiative, FY2027)\",\"$1,000,000 requested; $500,000 named as the minimum\",Submitted; outcome not on file,wait,\"Mar 23, 2026\",\"Sent to Senator Fetterman's office for HVAC, electrical and life-safety work and interior changes for child care and senior services. The same request went to Senator McCormick's office, and the application names Representative Reschenthaler as a third office.\"\nbenedum,Claude Worthington Benedum Foundation,Not set,Introduction letter approved; not confirmed sent,active,\"Nov 25, 2026\",A cabinet member's letter of introduction was approved on Nov 25.\ntaxcredits,Pennsylvania tax credit programs (NAP and EITC),Not set,Under review,active,Nov 2026,These let businesses give to the project in exchange for state tax credits. Somerset Trust has offered to help.\ndcnr,DCNR recreation grant,\"$100,000 to $250,000 mentioned\",Suggested; not yet explored,none,\"Nov 11, 2026\",Suggested by Fay-Penn on the Nov 11 call.\narc,\"Appalachian Regional Commission, through the Southwestern Pennsylvania Commission\",\"$100,000 in planning funds named in a Sept 2025 letter of intent\",Status unknown,wait,Nov 2026,The fit with ARC is being looked at again.\nheinz,The Heinz Endowments,Not set,Status unknown,wait,Sep 2025,A letter-of-inquiry route was identified in September 2025. Nothing later on file.\nmccune,McCune Foundation,Not set,Not started,none,Nov 2026,\"Closing in 2029 according to meeting notes, which spell the name McKeen. The funder list says it gives to past grantees only. A request would need to go in before it closes.\"\nprospects,Individual and business prospects,\"Asks range from $10,000 to $1 million or more\",Outreach under way,active,\"Dec 11, 2026\",The cabinet keeps the prospect list. Names are not shown on this page. The next round of contacts is due Dec 15.\n", "levels": "id,level,gift,spaces,offered\ntransformational,Transformational Partner,\"$3,000,000 or more\",The entire facility,1\nkeystone,Keystone,\"$500,000 to $2,999,999\",Pickleball Pavilion; Wellness Center,2\npillar,Pillar,\"$250,000 to $499,999\",Entrance Spine (Main Street); Wellness Studios; Outdoor Recreation Area,4\nchampion,Champion,\"$100,000 to $249,999\",Locker Rooms; Program Rooms; Memorial Garden; Meeting Room,5 to 6\nanchor,Community Anchor,\"$25,000 to $99,999\",Welcome Center and Front Desk; Scoreboards; Outdoor Benches; Office Suite,Several\ncircle,Community Circle,\"Up to $24,999\",Donor Wall; Engraved Brick Walkway,No limit\n", "goals": "id,goal,amount,by,note\ninterim,Interim goal,1000000,the end of 2026,Discussed at the Nov 6 cabinet meeting.\nprivate,Working private target,4000000,2028,Described in the Nov 6 cabinet notes as funding at least half of the project before construction begins. Not formally adopted.\n", "usda": "no,item,short,owner,status,flag,next_step\n1,\"Financial feasibility report: RD Guide 5 format, 1.25 debt service coverage, CPA opinion, operating budget and five years of financial statements\",the financial feasibility report,Nick; Holsinger CPA,In progress,active,\"Holsinger's first estimate was about $35,000, delivered late January to early February 2027. Nick and Holsinger are dividing the work, which may bring that cost down. The proposed split went to USDA for comment on Dec 10, and a draft engagement letter is expected around Dec 14. USDA still has to confirm which report level applies.\"\n2,Written description of the original purpose of the Somerset Trust loan that would be refinanced,the Somerset loan description,Nick; Robin,To confirm,wait,Confirm with USDA that the written explanation already sent is sufficient.\n3,Legal services agreement and Form AD-1048 with estimated legal fees,the legal services agreement,Board; Casey,In progress,active,\"No counsel engaged yet. USDA confirmed that the attorney on the Y's board cannot serve. A description of the role went out Nov 19, and two candidates have since been referred by people close to the campaign. The work may be offered at no charge.\"\n4,\"Updated project estimates, including soft costs\",the updated cost estimates,Desmone; Fairchance; Nick,Not started,none,The filed estimate rests on a preliminary budget from November 2024. The update follows the architect's report (item 9).\n5,\"Forms SF-424, SF-424C and RD 1942-54, updated with final costs and signed\",the final application forms,Nick prepares; Casey signs,Not started,none,\"Last step. Uses the final costs from item 4. The current forms were signed Jul 24, 2026.\"\n6,Proof of all funding and contributions,proof of funding,Nick; Casey,In progress,active,Pledge forms and award letters feed this. Neither state grant has an award yet.\n7,Preliminary title opinion and right-of-way documents for the expanded footprint,the title opinion,Project attorney,Not started,none,Waits on legal counsel (item 3).\n8,\"Environmental review under 7 CFR part 1b, including a Phase I environmental site assessment\",the environmental review,Fay-Penn; Nick,In progress,active,\"Fay-Penn will carry out the review through its environmental consultant, with a Phase II if one is needed. The estimate is $8,000 to $10,000, and who pays is not settled. Fay-Penn needs the address, parcel number, ownership and scope of work, and a site walk-through is still to be scheduled. On Nov 24 it was reported that DCNR found no state or federal park money used on the site, so no deed restriction is expected. USDA says the project description waits on the architect's report.\"\n9,\"Owner-architect agreement (AIA B101 with USDA Guide 27), preliminary architectural report (RD Guide 6), plans and specifications\",the owner-architect agreement and the preliminary architectural report,Desmone; Casey,USDA is waiting on this,risk,Desmone is the architect. Neither document had been started as of Nov 23. Desmone needs a signed engagement letter that sets out the scope of work.\n10,As-improved real estate appraisal,the appraisal,USDA; interim lender,Later,none,USDA's appraisal team coordinates this with the interim lender after approval.\n11,\"Certification of official signature and seal, and conflict-of-interest statement\",the signature certification,Casey,Not started,none,Completed when the application is assembled.\n12,Interim construction financing,interim financing,Casey; Mike Quinn,In progress,active,Somerset Trust outlined an interest-only draw-down loan on Oct 28. Bridgeway Capital is the other option; USDA's legal counsel is reviewing whether a board member's role there is a conflict. United Bank has not been approached yet.\n13,SAM.gov registration active through funding,the SAM registration,Casey,To confirm,wait,Confirm the registration is active and note its expiration date.\n14,\"Bidding and construction that follow Build America, Buy America (BABAA)\",BABAA compliance,Desmone; Fairchance,Not started,none,Written into the specifications and bid documents.\n", "scope": "id,track,part,includes,funding,status,flag\nroof,main,Roof replacement,New roof on the existing building.,,Completed October 2024,ok\nwhole,main,Whole building project,\"Renovate the existing 45,800 sq ft building and add about 10,000 sq ft, built in phases as funding is secured. Construction is targeted to start before the end of 2028.\",\"USDA loan, state grants and the capital campaign\",The cost estimate dates from November 2024 and is being updated with Desmone,active\np1,main,Phase 1: Essential upgrades,\"Two-story entry and commons, modernized wellness areas and new mechanical systems.\",Same as the whole project,Design not yet under contract,none\np2,main,Phase 2: Signature additions,\"Indoor pickleball pavilion, new childcare wing, and new facade and entrance.\",Same as the whole project,Design not yet under contract,none\np3,main,Phase 3: Therapy and lap pools,Warm-water therapy pool and lap pool.,Same as the whole project,Design not yet under contract,none\nrefi,main,Refinance of existing debt,\"Somerset Trust term loan of $530,000 from August 2024, to be refinanced through the USDA loan.\",USDA loan,Depends on USDA approval,none\ncourts1,side,Court campus Phase 1,Tennis and pickleball courts. Scope was reduced after the first bids came in too high.,\"2024 Statewide LSA, $163,531 (awarded)\",\"To be rebid by trade, aiming for early 2027\",active\ncourts2,side,Court campus Phase 2,\"Basketball court repaving and striping, two hoops, fencing, walkways from the parking lot, a 12 x 20 ft pavilion, signage and landscaping.\",\"2026 Statewide LSA, $249,402 (requested)\",\"Awaiting a decision, expected around September 2027\",wait\nlighting,side,Outdoor court lighting,\"LED court lighting: poles, bases, fixtures and controls.\",\"Scott Foundation, $153,325 (requested)\",On hold at the foundation until it has an updated quote,wait\ninterior,side,Interior improvements,\"Gym floor refinishing, VCT flooring and LED lighting.\",\"Fayette County LSA, $24,500 (recommended)\",Waiting for the County's contract before work can start,active\n", "dates": "key,date,when,what\nholsinger_letter,2026-12-14,\"Around Mon, Dec 14, 2026\",Draft engagement letter expected from Holsinger for the financial feasibility report\nwave4,2026-12-15,\"Tue, Dec 15, 2026\",Cabinet members' next round of prospect contacts due\nusda_call,2026-12-17,\"Thu, Dec 17, 2026\",Monthly call with USDA (2:00 pm discussed; USDA's invitation confirms the time)\nfindev,2026-12-18,\"Fri, Dec 18, 2026\",\"Financial Development meeting, noon to 1:00 pm\"\ncasey_back,2027-01-25,\"Mon, Jan 25, 2027\",Casey returns from leave. Pam George covers until then.\ncabinet,2027-01-29,\"Fri, Jan 29, 2027\",\"Next campaign cabinet meeting, 8:30 am\"\nfeasibility,2027-02-05,Late Jan to early Feb 2027,Holsinger's estimated delivery of the financial feasibility report\ncourts_rebid,2027-02-15,Early 2027,Court campus Phase 1 rebid by trade\nusda_app,2027-02-27,\"Sat, Feb 27, 2027\",Full USDA application due\ncounty_contract,2027-03-10,Mid-March to early April 2027,Fayette County LSA contract expected (90 to 120 days from Dec 10)\nusda_reviews,2027-04-30,End of April 2027,USDA's requested date for the environmental and financial reviews\nlsa_decision,2027-09-15,Around September 2027,2026 Statewide LSA decisions expected\nracp_expiry,2027-10-30,\"Sat, Oct 30, 2027\",Listed expiration of an older RACP authorization tied to the Y (to confirm with the Office of the Budget)\nconstruction,2028-12-31,Before the end of 2028,Target for starting construction\n", "questions": "id,topic,question\nq_total,Campaign total,\"The pledge tracker adds up to $528,000 as of Nov 17, and the Dec 10 commitment brings it to $628,000. A $125,000 gift was also announced on Nov 6, and the records do not show whether it sits inside the $528,000. If it is separate, the total is $753,000. This page counts only the gifts it lists as signed, committed or verbal. Which gifts make up the campaign total?\"\nq_cash,Cash received,The pledge tracker shows nothing received as of Nov 17. Which pledge payments have arrived since?\nq_goal,Campaign goal,The Nov 6 cabinet meeting discussed $1 million by the end of 2026 and at least $4 million in private gifts by 2028. The February 2024 feasibility study called $8 to 10 million overall and $2 to 3 million in private gifts realistic. The cabinet has not formally set a number.\nq_state,State share,\"The pre-application counts on $5,362,022 from the state: $4,362,022 from RACP and $1,000,000 from Statewide LSA. The RACP request was not funded in the 2026 round, and no LSA application for the building was found. What is the plan and timing for each? An older RACP authorization tied to the Y was listed as expiring Oct 30, 2027, and its status needs confirming with the Office of the Budget.\"\nq_applicant,YMCA and other shares,\"The May 2026 working budget assigns $500,000 from the Y to architecture and engineering fees and the $400,000 of other funds to legal, inspection and site work. The signed form raises the Y's share to $637,478. The Y has already paid about $648,000 toward the project, including the roof. Does that earlier spending count toward the Y's share, and do campaign pledges count toward either line?\"\nq_cost,Project cost,\"The $9,624,000 total and the $3,224,500 loan request come from the forms signed Jul 24, 2026, which rest on a preliminary budget from November 2024. Both will change once Desmone updates the estimate. The forms also give a construction period of January 2027 to June 2028, which is earlier than the current target.\"\nq_courts,Courts and the project total,\"The filed construction budget includes $275,000 for outdoor pickleball and tennis courts, and campaign materials count the $163,531 court grant toward the $9.6 million project. USDA asked that the court work stay outside the project it reviews. Should the court campus sit inside or outside the project total?\"\nq_cds,Congressional request,\"A $1,000,000 request went to Senator Fetterman's office in March 2026. Its budget table shows a different mix from the USDA forms, with $4,261,978 from USDA. Is the request still alive, and which mix is current?\"\nq_env,Environmental review cost,\"Fay-Penn's consultant can carry out the review for an estimated $8,000 to $10,000. Who pays for it?\"\nq_deadline,USDA dates,\"The full application is due Feb 27, 2027, and USDA has also asked for the environmental and financial reviews by the end of April 2027. Which date governs, given that the architect's documents have not been started?\"\nq_site,Site control,The files hold both a 1983 deed to the Y and a reference to a ground lease with South Union Township running through June 2033. The project attorney will need to confirm which applies to the expanded footprint.\n"};
+  const datasets = {};
+  Object.keys(FILES).forEach((k) => { datasets[k] = d3.csvParse(FILES[k]); });
+  const calcs = {}, draws = {}, onData = [], cache = {};
+  const run = (name) => {
+    document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
+      if (el.closest('[hidden]')) return;
+      try { draws[name](el); } catch (e) { console.error('drawing ' + name, e); }
+    });
+  };
+  window.dash = {
+    colors: ["var(--chart-0)", "var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)", "var(--chart-6)", "var(--chart-7)"],
+    calc(id, def) { calcs[id] = def; },
+    draw(name, fn) { if (fn) draws[name] = fn; else if (draws[name]) run(name); },
+    onData(fn) { onData.push(fn); },
+    setLink(id) { try { history.replaceState(null, '', '#' + id); } catch (e) { /* the address stays as it was */ } },
+    data(id) {
+      if (id in datasets) return { status: 'ok', data: datasets[id] };
+      if (!calcs[id]) return { status: 'error' };
+      if (id in cache && id !== 'countdown' && id !== 'upcoming') return cache[id];
+      try {
+        const inputs = calcs[id].inputs.map((i) => { const d = window.dash.data(i); if (d.status !== 'ok') throw new Error('missing ' + i); return d.data; });
+        cache[id] = { status: 'ok', data: calcs[id].fn(...inputs) };
+      } catch (e) { console.error('table ' + id, e); cache[id] = { status: 'error' }; }
+      return cache[id];
+    },
+  };
+  window.__start = () => {
+    onData.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } });
+    Object.keys(draws).forEach(run);
+  };
+})();
+</script>
+<script>
+(() => {
+  // ---- Values worked out from the files ----
+  dash.calc('summary', {
+    title: 'Capital stack summary',
+    description: 'Project cost is the sum of the target stack. Pledges and the USDA request are summed from the building project rows of the funding list. What is left has no committed source.',
+    inputs: ['target', 'funding'],
+    fn: (target, funding) => {
+      const total = target.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const main = funding.filter((r) => r.track === 'main');
+      const sum = (stage) => main.filter((r) => r.stage === stage).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const firm = sum('firm');
+      const verbal = sum('verbal');
+      const requested = sum('requested');
+      const uncommitted = total - firm - verbal - requested;
+      return [{
+        project_total: total,
+        pledged: firm + verbal,
+        pledged_firm: firm,
+        pledged_verbal: verbal,
+        usda_requested: requested,
+        uncommitted: uncommitted,
+        uncommitted_pct: total ? Math.round((uncommitted / total) * 1000) / 10 : null,
+      }];
+    },
+  });
+
+  dash.calc('stack_today', {
+    title: 'Evolving capital stack',
+    description: 'The four parts of the project cost as they stand today, each with its share of the total.',
+    inputs: ['summary'],
+    fn: (summary) => {
+      const s = Array.isArray(summary) ? summary[0] : null;
+      if (!s) return [];
+      const pct = (v) => (s.project_total ? Math.round((v / s.project_total) * 1000) / 10 : null);
+      return [
+        { key: 'firm', amount: s.pledged_firm, pct: pct(s.pledged_firm) },
+        { key: 'verbal', amount: s.pledged_verbal, pct: pct(s.pledged_verbal) },
+        { key: 'requested', amount: s.usda_requested, pct: pct(s.usda_requested) },
+        { key: 'none', amount: s.uncommitted, pct: pct(s.uncommitted) },
+      ];
+    },
+  });
+
+  dash.calc('stack_target', {
+    title: 'Aspirational capital stack',
+    description: 'Each source in the USDA pre-application with its share of the project cost.',
+    inputs: ['target'],
+    fn: (target) => {
+      const total = target.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      return target.map((r) => ({
+        id: r.id,
+        line: r.line,
+        amount: Number(r.amount) || 0,
+        pct: total ? Math.round(((Number(r.amount) || 0) / total) * 1000) / 10 : null,
+      }));
+    },
+  });
+
+  dash.calc('usda_counts', {
+    title: 'USDA items by status',
+    description: 'A count of the USDA application items in each status group.',
+    inputs: ['usda'],
+    fn: (usda) => {
+      const count = (flag) => usda.filter((r) => r.flag === flag).length;
+      return [{
+        total: usda.length,
+        waiting_on_y: count('risk'),
+        in_progress: count('active'),
+        to_confirm: count('wait'),
+        not_started: count('none'),
+      }];
+    },
+  });
+
+  dash.calc('countdown', {
+    title: 'Days until the USDA application is due',
+    description: 'Whole days from today to the application due date in the key dates list.',
+    inputs: ['dates'],
+    fn: (dates) => {
+      const row = dates.find((r) => r.key === 'usda_app');
+      if (!row || !row.date) return null;
+      const p = String(row.date).split('-').map(Number);
+      const due = Date.UTC(p[0], p[1] - 1, p[2]);
+      const now = new Date();
+      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((due - today) / 86400000);
+    },
+  });
+
+  dash.calc('progress', {
+    title: 'Pledges against each campaign goal',
+    description: 'The pledged total from the capital stack summary, divided by each goal under discussion.',
+    inputs: ['summary', 'goals'],
+    fn: (summary, goals) => {
+      const s = Array.isArray(summary) ? summary[0] : null;
+      const pledged = s ? Number(s.pledged) || 0 : 0;
+      return goals.map((g) => {
+        const amount = Number(g.amount) || 0;
+        return {
+          id: g.id,
+          goal: g.goal,
+          by: g.by,
+          note: g.note,
+          amount: amount,
+          pledged: pledged,
+          pct: amount ? Math.round((pledged / amount) * 1000) / 10 : null,
+        };
+      });
+    },
+  });
+
+  dash.calc('uses_share', {
+    title: 'Uses of funds with shares',
+    description: 'Each cost line of the filed SF-424C with its share of the total project cost.',
+    inputs: ['uses'],
+    fn: (uses) => {
+      const total = uses.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      return uses.map((r) => ({
+        line_no: r.line_no,
+        line: r.line,
+        amount: Number(r.amount) || 0,
+        pct: total ? Math.round(((Number(r.amount) || 0) / total) * 1000) / 10 : null,
+        planned_source: r.planned_source,
+        note: r.note,
+      }));
+    },
+  });
+
+  dash.calc('areas_share', {
+    title: 'Construction budget by area with shares',
+    description: 'Each building area with its share of the construction budget.',
+    inputs: ['areas'],
+    fn: (areas) => {
+      const total = areas.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      return areas.map((r) => ({
+        id: r.id,
+        area: r.area,
+        sq_ft: r.sq_ft,
+        amount: Number(r.amount) || 0,
+        pct: total ? Math.round(((Number(r.amount) || 0) / total) * 1000) / 10 : null,
+        note: r.note,
+      }));
+    },
+  });
+
+  dash.calc('budget_totals', {
+    title: 'Budget totals',
+    description: 'The sum of the uses of funds, of the construction budget by area, and of what has been paid so far.',
+    inputs: ['uses', 'areas', 'spent'],
+    fn: (uses, areas, spent) => {
+      const sum = (rows) => rows.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      return [{ uses_total: sum(uses), areas_total: sum(areas), spent_total: sum(spent) }];
+    },
+  });
+
+  const label = (s) => { const t = String(s || '').replace(/^the\s+/i, ''); return t.charAt(0).toUpperCase() + t.slice(1); };
+  const todayKey = () => { const n = new Date(); return [n.getFullYear(), String(n.getMonth() + 1).padStart(2, '0'), String(n.getDate()).padStart(2, '0')].join('-'); };
+
+  dash.calc('attention', {
+    title: 'Items that need attention',
+    description: 'Every row marked as needing attention in the USDA checklist and in the building project funding list.',
+    inputs: ['usda', 'funding'],
+    fn: (usda, funding) => {
+      const out = [];
+      usda.filter((r) => r.flag === 'risk').forEach((r) => out.push({ key: 'usda-' + r.no, item: label(r.short), where: 'USDA application, item ' + r.no, status: r.status, amount: null }));
+      funding.filter((r) => r.track === 'main' && r.flag === 'risk').forEach((r) => out.push({ key: 'funding-' + r.id, item: r.source, where: 'Funding', status: r.status, amount: r.amount }));
+      return out;
+    },
+  });
+
+  dash.calc('upcoming', {
+    title: 'Next dates',
+    description: 'The next four entries in the key dates list, counted from today.',
+    inputs: ['dates'],
+    fn: (dates) => {
+      const today = todayKey();
+      return dates.filter((r) => r.date && String(r.date) >= today).slice().sort((a, b) => String(a.date).localeCompare(String(b.date))).slice(0, 4).map((r) => ({ key: r.key, when: r.when, what: r.what }));
+    },
+  });
+
+  dash.calc('usda_status', {
+    title: 'USDA items by status',
+    description: 'The count of USDA application items in each status group, one row per group.',
+    inputs: ['usda'],
+    fn: (usda) => ['risk', 'active', 'wait', 'none'].map((key) => ({ key: key, count: usda.filter((r) => r.flag === key).length })),
+  });
+
+  dash.calc('pledge_parts', {
+    title: 'Campaign pledges by gift',
+    description: 'Each signed, committed or verbal pledge to the building project with its share of the pledged total.',
+    inputs: ['funding'],
+    fn: (funding) => {
+      const rows = funding.filter((r) => r.track === 'main' && (r.stage === 'firm' || r.stage === 'verbal'));
+      const total = rows.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      return rows.map((r) => ({ id: r.id, source: r.source, stage: r.stage, amount: Number(r.amount) || 0, pct: total ? Math.round(((Number(r.amount) || 0) / total) * 1000) / 10 : null }));
+    },
+  });
+
+  dash.calc('areas_top', {
+    title: 'Construction budget: largest areas',
+    description: 'The seven largest lines of the construction budget by area, with every other line added into one row.',
+    inputs: ['areas'],
+    fn: (areas) => {
+      const total = areas.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const sorted = areas.slice().sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0));
+      const pct = (v) => (total ? Math.round((v / total) * 1000) / 10 : null);
+      const top = sorted.slice(0, 7).map((r) => ({ id: r.id, area: r.area, amount: Number(r.amount) || 0, pct: pct(Number(r.amount) || 0) }));
+      const rest = sorted.slice(7).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      if (rest > 0) top.push({ id: 'all_other', area: 'All other lines (' + sorted.slice(7).length + ')', amount: rest, pct: pct(rest) });
+      return top;
+    },
+  });
+
+  // ---- Formatting ----
+  const usd = d3.format('$,.0f');
+  const short = (v) => {
+    const a = Math.abs(v);
+    if (a >= 1e6) return '$' + d3.format('.2f')(v / 1e6) + 'M';
+    if (a >= 1e3) return '$' + d3.format(',.0f')(v / 1e3) + 'K';
+    return usd(v);
+  };
+  const isNum = (v) => v !== null && v !== undefined && v !== '' && !isNaN(Number(v));
+  const settle = (el, d) => { if (d.status !== 'loading') el.classList.remove('dash-skeleton'); };
+
+  // ---- Single figures ----
+  function figure(name, id, field, fmt) {
+    dash.draw(name, (el) => {
+      const d = dash.data(id);
+      settle(el, d);
+      const row = d.status === 'ok' && Array.isArray(d.data) ? d.data[0] : null;
+      el.textContent = row && isNum(row[field]) ? fmt(Number(row[field])) : '—';
+    });
+  }
+  figure('v-total', 'summary', 'project_total', short);
+  figure('v-pledged', 'summary', 'pledged', short);
+  figure('v-usda', 'summary', 'usda_requested', short);
+  figure('v-gap', 'summary', 'uncommitted', short);
+  figure('v-firm', 'summary', 'pledged_firm', short);
+  figure('v-verbal', 'summary', 'pledged_verbal', short);
+  figure('v-gap-pct', 'summary', 'uncommitted_pct', (v) => d3.format('.0f')(v) + '%');
+  figure('l-firm', 'summary', 'pledged_firm', usd);
+  figure('l-verbal', 'summary', 'pledged_verbal', usd);
+  figure('l-usda', 'summary', 'usda_requested', usd);
+  figure('l-gap', 'summary', 'uncommitted', usd);
+  figure('v-uses-total', 'budget_totals', 'uses_total', usd);
+  figure('v-areas-total', 'budget_totals', 'areas_total', usd);
+  figure('v-spent-total', 'budget_totals', 'spent_total', short);
+  figure('c-total', 'usda_counts', 'total', String);
+  figure('c-risk', 'usda_counts', 'waiting_on_y', String);
+  figure('c-active', 'usda_counts', 'in_progress', String);
+  figure('c-wait', 'usda_counts', 'to_confirm', String);
+  figure('c-none', 'usda_counts', 'not_started', String);
+
+  dash.draw('due-when', (el) => {
+    const d = dash.data('dates');
+    const row = d.status === 'ok' ? d.data.find((r) => r.key === 'usda_app') : null;
+    el.textContent = row && row.when ? row.when : '—';
+  });
+
+  dash.draw('due-days', (el) => {
+    const d = dash.data('countdown');
+    const n = d.status === 'ok' && isNum(d.data) ? Number(d.data) : null;
+    if (n === null) el.textContent = '—';
+    else if (n > 1) el.textContent = 'in ' + n + ' days';
+    else if (n === 1) el.textContent = 'in 1 day';
+    else if (n === 0) el.textContent = 'today';
+    else el.textContent = Math.abs(n) + (n === -1 ? ' day ago' : ' days ago');
+  });
+
+  dash.draw('usda-blockers', (el) => {
+    const d = dash.data('usda');
+    const names = d.status === 'ok' ? d.data.filter((r) => r.flag === 'risk').map((r) => r.short).filter(Boolean) : [];
+    el.textContent = names.length ? names.join('; ') : '—';
+  });
+
+  // ---- Stacked bars ----
+  const seriesColor = (i) => dash.colors[i % dash.colors.length];
+  const pledgeColor = () => seriesColor(dash.colors.length > 4 ? 4 : 2);
+  const todayColor = (key) => (key === 'requested' ? seriesColor(0) : key === 'none' ? 'var(--cds-chart-muted)' : pledgeColor());
+  const todayOpacity = (key) => (key === 'verbal' ? 0.5 : 1);
+  const todayName = (key) => {
+    const el = document.querySelector('#today-legend [data-part="' + key + '"] .uy-leg-name');
+    return el ? el.textContent : key;
+  };
+
+  const usdaColor = (key) => ({ risk: 'var(--color-bad)', active: 'var(--color-ok)', wait: 'var(--color-warn)' }[key] || 'var(--cds-chart-muted)');
+  const usdaName = (key) => {
+    const el = document.querySelector('.uy [data-ukey="' + key + '"] .uy-leg-name');
+    return el ? el.textContent : key;
+  };
+
+  // ---- Pie charts ----
+  function pieSvg(host, slices, labelText) {
+    const data = slices.filter((s) => Number(s.value) > 0);
+    host.replaceChildren();
+    if (!data.length) { host.textContent = 'No amounts to show.'; return; }
+    const R = 100;
+    const arcs = d3.pie().sort(null).value((s) => Number(s.value))(data);
+    const arc = d3.arc().innerRadius(0).outerRadius(R - 1);
+    d3.select(host)
+      .append('svg')
+      .attr('viewBox', [-R, -R, 2 * R, 2 * R].join(' '))
+      .attr('role', 'img')
+      .attr('aria-label', labelText + ': ' + data.map((s) => s.name + ' ' + s.text).join(', '))
+      .selectAll('path')
+      .data(arcs)
+      .join('path')
+      .attr('d', arc)
+      .style('fill', (a) => a.data.color)
+      .style('fill-opacity', (a) => (a.data.opacity === undefined ? 1 : a.data.opacity))
+      .style('stroke', 'var(--color-bg)')
+      .style('stroke-width', 1.5);
+  }
+  function pie(name, id, build, labelText) {
+    dash.draw(name, (el) => {
+      const d = dash.data(id);
+      settle(el, d);
+      if (d.status === 'loading') return;
+      if (d.status !== 'ok' || !Array.isArray(d.data)) {
+        el.replaceChildren();
+        el.textContent = d.status === 'error' ? 'This chart could not be loaded.' : '—';
+        return;
+      }
+      pieSvg(el, d.data.map(build), labelText);
+    });
+  }
+  const otherColor = (r, i) => (r.id === 'all_other' ? 'var(--cds-chart-muted)' : seriesColor(i));
+
+  pie('pie-today', 'stack_today', (r) => ({ value: r.amount, color: todayColor(r.key), opacity: todayOpacity(r.key), name: todayName(r.key), text: usd(Number(r.amount)) }), 'Evolving capital stack');
+  pie('pie-target', 'stack_target', (r, i) => ({ value: r.amount, color: seriesColor(i), name: r.line, text: usd(Number(r.amount)) }), 'Aspirational capital stack');
+  pie('pie-uses', 'uses_share', (r, i) => ({ value: r.amount, color: seriesColor(i), name: r.line, text: usd(Number(r.amount)) }), 'Uses of funds');
+  pie('pie-areas', 'areas_top', (r, i) => ({ value: r.amount, color: otherColor(r, i), name: r.area, text: usd(Number(r.amount)) }), 'Construction budget by area');
+  pie('pie-pledges', 'pledge_parts', (r, i) => ({ value: r.amount, color: seriesColor(i), opacity: r.stage === 'verbal' ? 0.5 : 1, name: r.source, text: usd(Number(r.amount)) }), 'Campaign pledges by gift');
+  pie('pie-usda', 'usda_status', (r) => ({ value: r.count, color: usdaColor(r.key), name: usdaName(r.key), text: String(r.count) }), 'USDA items by status');
+
+  // A value table beside a pie: one row per slice, in the same order and colors.
+  function legend(name, id, key, nameField, colorOf, opacityOf) {
+    dash.draw(name, (ul) => {
+      const d = dash.data(id);
+      ul.replaceChildren();
+      if (d.status !== 'ok' || !Array.isArray(d.data)) return;
+      d.data.forEach((r, i) => {
+        const where = key + '=' + encodeURIComponent(r[key]);
+        const mark = (el, field) => { el.setAttribute('data-source', id); el.setAttribute('data-field', field); el.setAttribute('data-where', where); };
+        const li = document.createElement('li');
+        const sw = document.createElement('i');
+        sw.className = 'uy-sw';
+        sw.style.background = colorOf(r, i);
+        if (opacityOf) sw.style.opacity = String(opacityOf(r));
+        const nm = document.createElement('span');
+        nm.className = 'uy-leg-name';
+        nm.textContent = r[nameField] === null || r[nameField] === undefined ? '' : String(r[nameField]);
+        mark(nm, nameField);
+        const val = document.createElement('span');
+        val.className = 'uy-leg-val';
+        val.textContent = isNum(r.amount) ? usd(Number(r.amount)) : '—';
+        mark(val, 'amount');
+        const pc = document.createElement('span');
+        pc.className = 'uy-leg-pct';
+        pc.textContent = isNum(r.pct) ? d3.format('.1f')(Number(r.pct)) + '%' : '—';
+        mark(pc, 'pct');
+        li.append(sw, nm, val, pc);
+        ul.append(li);
+      });
+    });
+  }
+  legend('legend-target', 'stack_target', 'id', 'line', (r, i) => seriesColor(i));
+  legend('legend-uses', 'uses_share', 'line_no', 'line', (r, i) => seriesColor(i));
+  legend('legend-areas', 'areas_top', 'id', 'area', otherColor);
+  legend('legend-pledges', 'pledge_parts', 'id', 'source', (r, i) => seriesColor(i), (r) => (r.stage === 'verbal' ? 0.5 : 1));
+
+  dash.draw('today-pct', (el) => {
+    const d = dash.data('stack_today');
+    const key = String(el.getAttribute('data-where') || '').split('=')[1];
+    const row = d.status === 'ok' && Array.isArray(d.data) ? d.data.find((r) => r.key === key) : null;
+    el.textContent = row && isNum(row.pct) ? d3.format('.1f')(Number(row.pct)) + '%' : '—';
+  });
+
+  // ---- Tables ----
+  const FLAGS = ['ok', 'active', 'wait', 'risk', 'none'];
+  const cell = (tr, text, cls) => {
+    const td = document.createElement('td');
+    if (cls) td.className = cls;
+    td.textContent = text === null || text === undefined ? '' : String(text);
+    tr.append(td);
+    return td;
+  };
+  const pill = (tr, text, flag) => {
+    const td = document.createElement('td');
+    const s = document.createElement('span');
+    s.className = 'uy-pill uy-pill-' + (FLAGS.includes(flag) ? flag : 'none');
+    s.textContent = text || '';
+    td.append(s);
+    tr.append(td);
+  };
+  const money = (v) => (isNum(v) ? usd(Number(v)) : '—');
+
+  function table(name, id, key, pick, build, order) {
+    dash.draw(name, (tb) => {
+      const d = dash.data(id);
+      const wrap = tb.closest('.uy-tablewrap');
+      if (wrap) settle(wrap, d);
+      tb.replaceChildren();
+      if (d.status === 'loading') return;
+      const span = tb.parentElement ? tb.parentElement.querySelectorAll('th').length : 1;
+      const say = (text) => {
+        const tr = document.createElement('tr');
+        const td = cell(tr, text, 'uy-muted');
+        td.colSpan = span;
+        tb.append(tr);
+      };
+      if (d.status === 'error') { say('This list could not be loaded.'); return; }
+      if (d.status !== 'ok' || !Array.isArray(d.data)) return;
+      let rows = d.data.filter(pick);
+      if (order) rows = rows.slice().sort(order);
+      if (!rows.length) { say('Nothing listed yet.'); return; }
+      rows.forEach((r) => {
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-key', encodeURIComponent(r[key]));
+        build(tr, r);
+        tb.append(tr);
+      });
+    });
+  }
+
+  const noted = (td, note) => {
+    if (!note) return td;
+    const s = document.createElement('span');
+    s.className = 'uy-cellnote';
+    s.textContent = String(note);
+    td.append(s);
+    return td;
+  };
+
+  // ---- Lists whose rows open to show their notes ----
+  const openRows = {};
+  let printing = false;
+  function rowlist(name, id, key, pick, summary, detail, order) {
+    openRows[name] = openRows[name] || new Set();
+    dash.draw(name, (box) => {
+      const d = dash.data(id);
+      settle(box, d);
+      box.replaceChildren();
+      if (d.status === 'loading') return;
+      const say = (text) => { const p = document.createElement('p'); p.className = 'uy-lmsg'; p.textContent = text; box.append(p); };
+      if (d.status === 'error') { say('This list could not be loaded.'); return; }
+      if (d.status !== 'ok' || !Array.isArray(d.data)) return;
+      let rows = d.data.filter(pick);
+      if (order) rows = rows.slice().sort(order);
+      if (!rows.length) { say('Nothing listed yet.'); return; }
+      rows.forEach((r) => {
+        const k = String(r[key]);
+        const where = key + '=' + encodeURIComponent(k);
+        const mark = (el, field) => {
+          if (!field) return;
+          el.setAttribute('data-source', id);
+          el.setAttribute('data-field', field);
+          el.setAttribute('data-where', where);
+        };
+        const parts = detail(r).filter((p) => p && p.text);
+        const item = document.createElement(parts.length ? 'details' : 'div');
+        item.className = 'uy-item';
+        const head = document.createElement(parts.length ? 'summary' : 'div');
+        head.className = 'uy-row';
+        summary(r).forEach((c) => {
+          const s = document.createElement('span');
+          if (c.cls) s.className = c.cls;
+          if (c.flag !== undefined) {
+            const p = document.createElement('span');
+            p.className = 'uy-pill uy-pill-' + (FLAGS.includes(c.flag) ? c.flag : 'none');
+            p.textContent = c.text || '';
+            s.append(p);
+          } else {
+            s.textContent = c.text === null || c.text === undefined ? '' : String(c.text);
+          }
+          mark(s, c.field);
+          head.append(s);
+        });
+        item.append(head);
+        if (parts.length) {
+          const body = document.createElement('div');
+          body.className = 'uy-detail';
+          parts.forEach((p) => {
+            const line = document.createElement('p');
+            if (p.label) { const b = document.createElement('b'); b.textContent = p.label + ' '; line.append(b); }
+            const t = document.createElement('span');
+            t.textContent = String(p.text);
+            mark(t, p.field);
+            line.append(t);
+            body.append(line);
+          });
+          item.append(body);
+          item.open = printing || openRows[name].has(k);
+          item.addEventListener('toggle', () => {
+            if (printing) return;
+            if (item.open) openRows[name].add(k); else openRows[name].delete(k);
+          });
+        }
+        box.append(item);
+      });
+    });
+  }
+
+  const fundRow = (r) => [
+    { text: r.source, cls: 'uy-c-main', field: 'source' },
+    { text: money(r.amount), cls: 'uy-r', field: 'amount' },
+    { text: r.status, flag: r.flag, cls: 'uy-c-wrap', field: 'status' },
+    { text: r.as_of, cls: 'uy-c-when uy-c-wrap', field: 'as_of' },
+  ];
+  const isPledge = (r) => r.funder === 'Capital campaign';
+  rowlist('rows-funding-gov', 'funding', 'id', (r) => r.track === 'main' && !isPledge(r), fundRow, (r) => [{ text: r.note, field: 'note' }]);
+  rowlist('rows-funding-pledges', 'funding', 'id', (r) => r.track === 'main' && isPledge(r), fundRow, (r) => [{ text: r.note, field: 'note' }]);
+  rowlist('rows-funding-side', 'funding', 'id', (r) => r.track === 'side', fundRow, (r) => [{ label: 'Funder:', text: r.funder, field: 'funder' }, { text: r.note, field: 'note' }]);
+  rowlist('rows-leads', 'leads', 'id', () => true, (r) => [
+    { text: r.source, cls: 'uy-c-main', field: 'source' },
+    { text: r.amount_text, cls: 'uy-c-wrap', field: 'amount_text' },
+    { text: r.status, flag: r.flag, cls: 'uy-c-wrap', field: 'status' },
+    { text: r.as_of, cls: 'uy-c-when uy-c-wrap', field: 'as_of' },
+  ], (r) => [{ text: r.note, field: 'note' }]);
+
+  const rank = (flag) => { const i = ['risk', 'active', 'wait', 'none'].indexOf(flag); return i < 0 ? 9 : i; };
+  rowlist('rows-usda', 'usda', 'no', () => true, (r) => [
+    { text: r.no, cls: 'uy-r', field: 'no' },
+    { text: label(r.short), cls: 'uy-c-main', field: 'short' },
+    { text: r.owner, cls: 'uy-c-wrap', field: 'owner' },
+    { text: r.status, flag: r.flag, cls: 'uy-c-wrap', field: 'status' },
+  ], (r) => [
+    { label: 'USDA requires:', text: r.item, field: 'item' },
+    { label: 'Where it stands:', text: r.next_step, field: 'next_step' },
+  ], (a, b) => rank(a.flag) - rank(b.flag) || Number(a.no) - Number(b.no));
+
+  // ---- Overview: what needs attention, and the next dates ----
+  dash.draw('attention', (ul) => {
+    const d = dash.data('attention');
+    settle(ul, d);
+    ul.replaceChildren();
+    if (d.status === 'loading') return;
+    const say = (text) => { const li = document.createElement('li'); li.textContent = text; ul.append(li); };
+    if (d.status === 'error') { say('This list could not be loaded.'); return; }
+    if (d.status !== 'ok' || !Array.isArray(d.data) || !d.data.length) { say('None.'); return; }
+    d.data.forEach((r) => {
+      const li = document.createElement('li');
+      const top = document.createElement('span');
+      top.className = 'uy-pill uy-pill-risk';
+      top.textContent = r.item + (isNum(r.amount) ? ', ' + usd(Number(r.amount)) : '');
+      const sub = document.createElement('span');
+      sub.className = 'uy-sub';
+      sub.textContent = r.where + ' · ' + r.status;
+      li.append(top, sub);
+      ul.append(li);
+    });
+  });
+
+  dash.draw('upcoming', (ol) => {
+    const d = dash.data('upcoming');
+    settle(ol, d);
+    ol.replaceChildren();
+    if (d.status === 'loading') return;
+    const say = (text) => { const li = document.createElement('li'); li.textContent = text; ol.append(li); };
+    if (d.status === 'error') { say('The dates could not be loaded.'); return; }
+    if (d.status !== 'ok' || !Array.isArray(d.data) || !d.data.length) { say('None listed.'); return; }
+    d.data.forEach((r) => {
+      const li = document.createElement('li');
+      const when = document.createElement('span');
+      when.className = 'uy-next-when';
+      when.textContent = r.when || '';
+      const what = document.createElement('span');
+      what.className = 'uy-next-what';
+      what.textContent = r.what || '';
+      li.append(when, what);
+      ol.append(li);
+    });
+  });
+
+  const pctText = (v) => (isNum(v) ? d3.format('.1f')(Number(v)) + '%' : '—');
+  const share = (tr, pct) => cell(tr, pctText(pct), 'uy-num');
+
+  dash.draw('goals', (ul) => {
+    const d = dash.data('progress');
+    settle(ul, d);
+    ul.replaceChildren();
+    if (d.status === 'loading') return;
+    const say = (text) => { const li = document.createElement('li'); li.textContent = text; ul.append(li); };
+    if (d.status === 'error') { say('The goals could not be loaded.'); return; }
+    if (d.status !== 'ok' || !Array.isArray(d.data) || !d.data.length) { say('No goals listed.'); return; }
+    d.data.forEach((g) => {
+      const where = 'id=' + encodeURIComponent(g.id);
+      const amount = Number(g.amount) || 0;
+      const pledged = Number(g.pledged) || 0;
+      const li = document.createElement('li');
+      const chart = document.createElement('div');
+      chart.className = 'uy-goalpie';
+      pieSvg(chart, [
+        { value: Math.min(pledged, amount), color: seriesColor(0), name: 'Pledged', text: usd(pledged) },
+        { value: Math.max(amount - pledged, 0), color: 'var(--cds-chart-muted)', name: 'Remaining', text: usd(Math.max(amount - pledged, 0)) },
+      ], g.goal || 'Goal');
+      const text = document.createElement('div');
+      text.className = 'uy-goaltext';
+      const name = document.createElement('span');
+      name.className = 'uy-goal-name';
+      name.textContent = g.goal + ': ' + (isNum(g.amount) ? usd(amount) : '—') + (g.by ? ' by ' + g.by : '');
+      const line = document.createElement('span');
+      line.className = 'uy-goal-pct';
+      const pct = document.createElement('b');
+      pct.setAttribute('data-source', 'progress');
+      pct.setAttribute('data-field', 'pct');
+      pct.setAttribute('data-where', where);
+      pct.textContent = isNum(g.pct) ? d3.format('.0f')(Number(g.pct)) + '%' : '—';
+      const amt = document.createElement('span');
+      amt.setAttribute('data-source', 'progress');
+      amt.setAttribute('data-field', 'pledged');
+      amt.setAttribute('data-where', where);
+      amt.textContent = isNum(g.pledged) ? usd(pledged) : '—';
+      line.append(pct, document.createTextNode(' pledged ('), amt, document.createTextNode(')'));
+      text.append(name, line);
+      li.append(chart, text);
+      ul.append(li);
+    });
+  });
+
+  table('rows-levels', 'levels', 'id', () => true, (tr, r) => {
+    cell(tr, r.level, 'uy-lead');
+    cell(tr, r.gift, 'uy-when');
+    cell(tr, r.spaces);
+    cell(tr, r.offered);
+  });
+
+  table('rows-uses', 'uses_share', 'line_no', () => true, (tr, r) => {
+    cell(tr, r.line_no, 'uy-num');
+    noted(cell(tr, r.line, 'uy-lead'), r.note);
+    cell(tr, money(r.amount), 'uy-num');
+    share(tr, r.pct);
+    cell(tr, r.planned_source);
+  });
+
+  table('rows-areas', 'areas_share', 'id', () => true, (tr, r) => {
+    noted(cell(tr, r.area, 'uy-lead'), r.note);
+    cell(tr, isNum(r.sq_ft) ? d3.format(',')(Number(r.sq_ft)) + ' sq ft' : '', 'uy-num');
+    cell(tr, money(r.amount), 'uy-num');
+    share(tr, r.pct);
+  });
+
+  table('rows-spent', 'spent', 'id', () => true, (tr, r) => {
+    noted(cell(tr, r.item, 'uy-lead'), r.note);
+    cell(tr, r.when, 'uy-when');
+    cell(tr, money(r.amount), 'uy-num');
+  });
+
+  const scopeRow = (tr, r) => {
+    noted(cell(tr, r.part, 'uy-lead'), r.funding);
+    cell(tr, r.includes);
+    pill(tr, r.status, r.flag);
+  };
+  table('rows-scope-main', 'scope', 'id', (r) => r.track === 'main', scopeRow);
+  table('rows-scope-side', 'scope', 'id', (r) => r.track === 'side', scopeRow);
+
+  table('rows-dates', 'dates', 'key', () => true, (tr, r) => {
+    const now = new Date();
+    const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+    if (r.date && String(r.date) < today) tr.classList.add('uy-past');
+    cell(tr, r.when, 'uy-when');
+    cell(tr, r.what);
+  }, (a, b) => String(a.date).localeCompare(String(b.date)));
+
+  table('rows-questions', 'questions', 'id', () => true, (tr, r) => {
+    cell(tr, r.topic, 'uy-lead');
+    cell(tr, r.question);
+  });
+
+  // ---- Tabs: one view shown at a time ----
+  const views = () => Array.from(document.querySelectorAll('.uy .uy-view'));
+  const redraw = (root) => {
+    const seen = new Set();
+    root.querySelectorAll('[data-draw]').forEach((el) => {
+      const n = el.getAttribute('data-draw');
+      if (seen.has(n)) return;
+      seen.add(n);
+      try { dash.draw(n); } catch (e) { /* the type draws it on its own pass */ }
+    });
+  };
+  function show(id, opts) {
+    const o = opts || {};
+    const all = views();
+    const view = all.find((v) => v.id === id);
+    if (!view) return false;
+    all.forEach((v) => { v.hidden = v !== view; });
+    document.querySelectorAll('.uy .uy-tab').forEach((t) => {
+      const on = t.dataset.view === id;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    if (!o.initial) redraw(view);
+    if (o.link && typeof dash.setLink === 'function') { try { dash.setLink(id); } catch (e) { /* link stays as it was */ } }
+    if (o.scroll) { const bar = document.querySelector('.uy .uy-tabs'); if (bar) bar.scrollIntoView({ block: 'start' }); }
+    return true;
+  }
+  document.querySelectorAll('.uy .uy-tab').forEach((tab) => {
+    tab.addEventListener('click', () => show(tab.dataset.view, { link: true }));
+    tab.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+      const tabs = Array.from(document.querySelectorAll('.uy .uy-tab'));
+      const next = tabs[(tabs.indexOf(tab) + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      if (!next) return;
+      ev.preventDefault();
+      show(next.dataset.view, { link: true });
+      next.focus();
+    });
+  });
+  document.querySelectorAll('.uy [data-goto]').forEach((btn) => {
+    btn.addEventListener('click', () => show(btn.dataset.goto, { link: true, scroll: true }));
+  });
+  document.querySelectorAll('.uy [data-expand]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(on));
+      String(btn.dataset.expand || '').split(/\s+/).filter(Boolean).forEach((name) => {
+        document.querySelectorAll('.uy [data-draw="' + name + '"] details').forEach((el) => { el.open = on; });
+      });
+    });
+  });
+  (() => {
+    const h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    if (!h) return;
+    const el = document.getElementById(h);
+    const view = el && el.closest('.uy-view');
+    if (view) show(view.id, { initial: true });
+  })();
+
+  // Printing lays out every tab with every note open, then puts the page back.
+  let shownBeforePrint = null;
+  window.addEventListener('beforeprint', () => {
+    if (printing) return;
+    printing = true;
+    const open = views().find((v) => !v.hidden);
+    shownBeforePrint = open ? open.id : null;
+    views().forEach((v) => { v.hidden = false; redraw(v); });
+  });
+  window.addEventListener('afterprint', () => {
+    if (!printing) return;
+    printing = false;
+    const id = shownBeforePrint || 'overview';
+    views().forEach((v) => { v.hidden = v.id !== id; });
+    views().filter((v) => !v.hidden).forEach(redraw);
+  });
+
+  // ---- State that is not a drawing: legend swatches, and the USDA callout ----
+  dash.onData(() => {
+    document.querySelectorAll('.uy').forEach((el) => { el.style.setProperty('--uy-brand', seriesColor(0)); });
+    document.querySelectorAll('.uy [data-usw]').forEach((el) => { el.style.background = usdaColor(el.dataset.usw); });
+    document.querySelectorAll('.uy [data-sw]').forEach((el) => {
+      el.style.background = todayColor(el.dataset.sw);
+      el.style.opacity = String(todayOpacity(el.dataset.sw));
+    });
+    const u = dash.data('usda');
+    const none = u.status === 'ok' && !u.data.some((r) => r.flag === 'risk');
+    document.querySelectorAll('.uy [data-when="usda-blocked"]').forEach((el) => { el.hidden = none; });
+  });
+})();
+</script>
+<script>window.__start();</script>
+</body>
+</html>
